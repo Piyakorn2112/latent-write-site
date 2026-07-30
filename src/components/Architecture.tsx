@@ -36,7 +36,7 @@ interface Row {
 }
 
 const TREE: Row[] = [
-  { depth: 0, name: "my-novel/", kind: "root", note: "Claude's working directory" },
+  { depth: 0, name: "my-novel/", kind: "root", note: "Claude’s working directory" },
   { depth: 1, name: "NOVEL_CONFIGURATION.md", kind: "file" },
   { depth: 1, name: "STORY_PRIMARY.txt", kind: "file" },
   { depth: 1, name: "NAMING_REFERENCE.md", kind: "file" },
@@ -65,7 +65,7 @@ const PRINCIPLES = [
   {
     icon: FileText,
     title: "Just files",
-    body: "Drafts, canon, anchors, configuration — everything is plain text and markdown you can read, diff and version-control yourself.",
+    body: "Drafts, canon, anchors, configuration. Everything is plain text and markdown you can read, diff and version-control yourself.",
   },
   {
     icon: Terminal,
@@ -146,7 +146,7 @@ const MODES = [
       <>
         Ship a TypeScript module that is compiled and run in-app over the chapter text, live
         analysis, world data and project files. It returns a summary, widget data or editor
-        highlights — and can chain into Claude when it needs more.
+        highlights, and can chain into Claude when it needs more.
       </>
     ),
   },
@@ -174,7 +174,7 @@ export function ArchitectureBand() {
           style={{ ...stagger(1), marginTop: "var(--space-5)" }}
         >
           No database, no opaque project format. A Latent Write project is a plain
-          directory on disk — drafts, canon, configuration, the Renderer protocol
+          directory on disk, holding drafts, canon, configuration, the Renderer protocol
           and your own tools, all as files. Claude runs <em>in that directory</em>,
           so the assistant edits the same files you do.
         </p>

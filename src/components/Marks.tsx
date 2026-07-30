@@ -114,12 +114,12 @@ export const MARK_LEGEND: { sample: ReactNode; name: string; note: string }[] = 
   {
     sample: <Certain h="blue">“I asked her,”</Certain>,
     name: "Certain",
-    note: "Confidence ≥ 0.85 — painted in the speaker's own colour.",
+    note: "Confidence ≥ 0.85, painted in the speaker’s own colour.",
   },
   {
-    sample: <Likely h="purple">“She's staying?”</Likely>,
+    sample: <Likely h="purple">“She’s staying?”</Likely>,
     name: "Likely",
-    note: "≥ 0.58 — ink text, the guess carried in the underline.",
+    note: "≥ 0.58, ink text, the guess carried in the underline.",
   },
   {
     sample: <Unsure>“All right,”</Unsure>,

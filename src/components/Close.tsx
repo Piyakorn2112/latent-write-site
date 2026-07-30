@@ -128,13 +128,13 @@ export function CloseBand() {
    something the rest of the page cannot do for it. */
 
 const EDGES = [
-  "Local-first by design — no account, no subscription, no telemetry. Your manuscript and its analysis stay on your machine and the editor never phones home.",
+  "Local-first by design, with no account, no subscription and no telemetry. Your manuscript and its analysis stay on your machine and the editor never phones home.",
   "The core is story analysis, not an AI chat assistant. The optional Claude renderer is a separate, Pro-gated workflow you opt into.",
   "macOS only for now. Windows and Linux are on the list, but not built.",
-  "Analysis is heuristic — fast and useful, not authoritative. Treat speech attribution and entity classification as a first pass, not a final answer.",
+  "Analysis is heuristic: fast and useful, not authoritative. Treat speaker attribution and entity classification as a first pass, not a final answer.",
   "The Renderer workspace needs Claude CLI installed locally and an API key you supply. The editor itself runs without it.",
   "World-data extraction gets better as your manuscript grows. Early chapters give it less to work with.",
-  "The app's glass surfaces use backdrop-filter. Beautiful on M-series Macs, heavier on older Intel hardware — toggleable in preferences.",
+  "The app’s glass surfaces use backdrop-filter. Beautiful on M-series Macs, heavier on older Intel hardware, and toggleable in preferences.",
 ];
 
 export function EdgesBand() {
@@ -144,7 +144,7 @@ export function EdgesBand() {
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "40ch" }}>
           <Text role="subheading" as="h2" style={{ marginTop: "var(--space-3)" }}>
-            Things the editor doesn’t do — and is open about not doing.
+            Things the editor doesn’t do, and is open about not doing.
           </Text>
         </div>
 

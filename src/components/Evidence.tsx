@@ -32,9 +32,10 @@ const FIGURES = [
     caption: "Editor · Analysis · World Data · Story Graph · Adaptive · Renderer · Glass · Shell.",
   },
   {
-    label: "Context switches",
-    value: "0",
-    caption: "Claude sessions, slash commands and the file tree, without leaving the editor.",
+    label: "Dialogue it will not claim",
+    value: "53%",
+    caption:
+      "Over half of all attributions are marked unsure rather than asserted. Measured across ten chapters.",
   },
 ];
 
@@ -89,7 +90,7 @@ export function EvidenceBand() {
             maxWidth: "52ch",
           }}
         >
-          Another manuscript is in progress on the same workspace — the same
+          Another manuscript is in progress on the same workspace, using the same
           commands, the same files.
         </Text>
       </div>
@@ -109,15 +110,14 @@ export function EvidenceBand() {
 const FREE = [
   "Full offline editor & live highlights",
   "Fast while you type, full depth when you pause",
-  "World data, story graph & timeline",
+  "World data & story graph",
   "Adaptive annotation learning",
   "Use imported community tools",
   "PDF & text export",
 ];
 
 const PRO = [
-  "Deeper, full-depth chapter analysis",
-  "Background story-graph NLP",
+  "Deeper analysis with semantic story-graph NLP",
   "Claude renderer & agentic pipeline",
   "Create, share & import custom tools",
   "Priority analysis on idle pre-scan",
@@ -146,8 +146,8 @@ export function PricingBand() {
           style={{ ...stagger(1), marginTop: "var(--space-5)" }}
         >
           The whole writing experience is free and fully offline. A one-time
-          purchase code unlocks Pro on your machine — no account, no subscription,
-          nothing in the cloud.
+          purchase code unlocks Pro on your machine, with no account, no subscription
+          and nothing in the cloud.
         </p>
 
         <div className="tenets" style={{ marginTop: "clamp(2rem, 4vw, 3rem)" }}>
@@ -215,7 +215,7 @@ export function PricingBand() {
               Buy once
             </Text>
             <Text role="caption" tone="faint" as="p">
-              Unlocks on this machine — keep it forever
+              Unlocks on this machine, keep it forever
             </Text>
             <Divider style={{ margin: "var(--space-6) 0" }} />
             <ul className="plan">
@@ -229,7 +229,7 @@ export function PricingBand() {
               ))}
             </ul>
             <Text role="caption" tone="faint" as="p" style={{ marginTop: "var(--space-6)", fontFamily: "var(--font-prose)" }}>
-              Pro features stay visible in the app, gently locked — so you always
+              Pro features stay visible in the app, gently locked, so you always
               see what is there without it interrupting the writing.
             </Text>
           </Surface>
@@ -267,7 +267,7 @@ const TECH = [
   ["Electron", "Desktop runtime"],
   ["Web Workers", "Off-thread analysis"],
   ["WebGL", "The intelligence orb"],
-  ["Canvas 2D", "Timeline rendering"],
+  ["Canvas 2D", "Story graph rendering"],
   ["Claude CLI", "AI integration"],
 ];
 

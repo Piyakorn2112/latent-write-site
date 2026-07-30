@@ -29,7 +29,7 @@ const FEATURES = [
     icon: Eye,
     label: "Highlight layer",
     title: "Two rendering paths, sharing one page.",
-    body: "The paragraph under your caret runs a live resolver — entity names update as you type. Everything else uses the settled analysis snapshot. The page never blinks, the highlight never lags.",
+    body: "The paragraph under your caret runs a live resolver, updating entity names as you type. Everything else uses the settled analysis snapshot. The page never blinks, the highlight never lags.",
     readout: "live + snapshot",
     detail: "Active paragraph live · settled chapters cached",
   },
@@ -37,7 +37,7 @@ const FEATURES = [
     icon: GaugeIcon,
     label: "Converge on idle",
     title: "Fast while you type. Full depth the moment you stop.",
-    body: "There is no quality setting to pick, because picking one is a decision you shouldn't have to make mid-sentence. While the keys are moving, a fast pass keeps the page responsive. Stay still for a beat and the same text re-runs at full depth, and the deeper answer quietly replaces the shallow one.",
+    body: "There is no quality setting to pick, because picking one is a decision you shouldn’t have to make mid-sentence. While the keys are moving, a fast pass keeps the page responsive. Stay still for a beat and the same text re-runs at full depth, and the deeper answer quietly replaces the shallow one.",
     readout: "1.6 s to full depth",
     detail: "Fast pass on the keystroke · deep pass once you pause",
     /* This row gets the live mark instead of a static figure — see below. */
@@ -46,7 +46,7 @@ const FEATURES = [
   {
     icon: Users,
     label: "World data",
-    title: "Every name, place and faction — surfaced.",
+    title: "Every name, place and faction, surfaced.",
     body: "A full-manuscript scan extracts every title-case entity, scores context, resolves aliases and buckets them into characters, places, factions and other. Manual edits feed the highlighter and timeline directly.",
     readout: "whole-novel scan",
     detail: "Heuristic, with an optional semantic assist in Electron",
@@ -54,8 +54,8 @@ const FEATURES = [
   {
     icon: Clock,
     label: "Story graph",
-    title: "The whole novel on one tension curve.",
-    body: "Every chapter placed on the book's tension line and classified by the job it does — climax, pivot, buildup, resolution, expository, breather or standard — with the beats found inside each one floating above it. A static base layer plus a dynamic detail layer cached by visible chapter window keeps it smooth at full-length-novel scale.",
+    title: "Every chapter, placed and classified.",
+    body: "Every chapter placed on the book’s tension line and classified by the job it does: climax, pivot, buildup, resolution, expository, breather or standard, with the beats found inside each one floating above it. A static base layer plus a dynamic detail layer cached by visible chapter window keeps it smooth at full-length-novel scale.",
     readout: "7 chapter roles",
     detail: "Static + dynamic layers, cached by viewport",
   },
@@ -200,7 +200,7 @@ const RENDERER_ITEMS = [
   {
     icon: FileText,
     title: "File tree & preview",
-    body: "Browse and preview every project file — drafts, anchors, context packets, scan reports — without leaving the editor.",
+    body: "Browse and preview every project file (drafts, anchors, context packets, scan reports) without leaving the editor.",
   },
   {
     icon: BookOpen,
@@ -215,8 +215,8 @@ const RENDERER_ITEMS = [
 ];
 
 const FILES = [
-  "NOVEL_CONFIG.md",
-  "NAMING_REF.md",
+  "NOVEL_CONFIGURATION.md",
+  "NAMING_REFERENCE.md",
   "STORY_PRIMARY.txt",
   "anchors/",
   "drafts/",
@@ -248,7 +248,7 @@ export function RendererBand() {
           style={{ ...stagger(1), marginTop: "var(--space-5)" }}
         >
           The same long-form drafting pipeline used to write a full-length novel,
-          integrated as a first-class workspace inside Latent Write — so drafting,
+          integrated as a first-class workspace inside Latent Write, so drafting,
           reviewing and assembling never costs you a context switch.
         </p>
 
@@ -283,8 +283,8 @@ export function RendererBand() {
                 </Text>
                 <div className="rnd__draft prose">
                   The spare room had been empty since the spring. Ifian asked to use
-                  the table in the third week of autumn. Not to sleep in — he had the
-                  room above the flour-shed — but a place to write that could be left
+                  the table in the third week of autumn. Not to sleep in, since he had the
+                  room above the flour-shed, but a place to write that could be left
                   between sessions without needing to be cleared.
                 </div>
                 <div className="rnd__cmds">

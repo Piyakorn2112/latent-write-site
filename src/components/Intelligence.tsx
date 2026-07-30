@@ -44,7 +44,7 @@ export function IntelligenceBand() {
           style={{ ...stagger(1), marginTop: "var(--space-5)" }}
         >
           As you write, a local NLP layer marks who is speaking, what they are
-          doing, every name and place, and how the tension moves — live, on the
+          doing, every name and place, and how the tension moves, live on the
           page, with no prompts and nothing sent to a server.
         </p>
 
@@ -61,7 +61,7 @@ export function IntelligenceBand() {
           >
             <div className="intel-cap">
               <Text role="caption" tone="faint" as="span">
-                Chapter 21 — every mark labelled. Hover one to see the
+                Chapter 21, every mark labelled. Hover one to see the
                 confidence behind it.
               </Text>
             </div>
@@ -70,7 +70,7 @@ export function IntelligenceBand() {
               <Scene h="indigo">Reflection</Scene>
               <p>
                 <E h="purple">Riven</E> met them on the candle-maker’s roof. He was
-                already up when they arrived — <E h="blue">Kinoko</E> and{" "}
+                already up when they arrived, <E h="blue">Kinoko</E> and{" "}
                 <E h="indigo">Kel</E> climbing the building’s back stair in the last
                 light of the afternoon.{" "}
                 <Beat title="Action beat · who-did-what">
@@ -81,13 +81,13 @@ export function IntelligenceBand() {
                 cables.
               </p>
               <p>
-                <Likely h="purple" title="Speaker: Riven · confidence 0.71 — likely">
+                <Likely h="purple" title="Speaker: Riven · confidence 0.71, likely">
                   “She’s staying?”
                 </Likely>{" "}
                 he said.
               </p>
               <p>
-                <Certain h="blue" title="Speaker: Kinoko · confidence 0.94 — certain">
+                <Certain h="blue" title="Speaker: Kinoko · confidence 0.94, certain">
                   “I asked her,”
                 </Certain>{" "}
                 <E h="blue">Kinoko</E> said.
@@ -99,7 +99,7 @@ export function IntelligenceBand() {
                 </Beat>{" "}
                 She looked back at him with the focused attention she brought to
                 anything she had decided deserved it.{" "}
-                <Unsure title="No speaker resolved · confidence 0.41 — unsure">
+                <Unsure title="No speaker resolved · confidence 0.41, unsure">
                   “All right,”
                 </Unsure>{" "}
                 he said.
@@ -294,7 +294,7 @@ export function PanelBand() {
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "40ch" }}>
           <Text role="heading" as="h2">
-            Structure, pacing and continuity — at a glance.
+            Structure, pacing and continuity, at a glance.
           </Text>
         </div>
         <p
@@ -304,7 +304,7 @@ export function PanelBand() {
         >
           The panel runs beside the page, computing from the same local analysis
           that drives the highlights. Each widget says what it found and then
-          says what to do about it — recomputed as you type, never leaving your
+          says what to do about it, recomputed as you type, never leaving your
           machine.
         </p>
 

@@ -37,7 +37,7 @@ export function ProblemBand() {
         >
           Every editor on the market is built for the paragraph in front of you.
           But long-form fiction is held together by everything you can’t see at
-          once — the names, the timeline, the throughlines, the implicit contract
+          once: the names, the timeline, the throughlines, the implicit contract
           with the reader on page one that you still have to honour on page nine
           hundred.
         </p>
@@ -116,19 +116,19 @@ const BLOCKS = [
     icon: PenLine,
     label: "The surface",
     title: "A page that quietly watches itself.",
-    body: "Type. The text stays clean. In the background, eight subsystems are reading along — naming characters, tracking who spoke, watching for scenes that drift. The highlight layer paints the active paragraph live, and the rest settles in about 44 ms without you asking for anything.",
+    body: "Type. The text stays clean. In the background, eight subsystems are reading along, naming characters, tracking who spoke, watching for scenes that drift. The highlight layer paints the active paragraph live, and the rest settles in about 44 ms without you asking for anything.",
   },
   {
     icon: Brain,
     label: "The memory",
     title: "Your novel, remembered.",
-    body: "World-data extraction finds every character, place and faction. The story graph maps how chapters connect. Adaptive annotation learns from a single correction. The editor's understanding of your novel deepens with each chapter you write.",
+    body: "World-data extraction finds every character, place and faction. The story graph maps how chapters connect. Adaptive annotation learns from a single correction. The editor’s understanding of your novel deepens with each chapter you write.",
   },
   {
     icon: Workflow,
     label: "The pipeline",
     title: "Renderer, sitting next to the page.",
-    body: "The full Renderer framework lives inside the workspace. Claude sessions, slash commands, the project file tree. Draft, review, assemble — without leaving the editor or losing context.",
+    body: "The full Renderer framework lives inside the workspace. Claude sessions, slash commands, the project file tree. Draft, review, assemble, without leaving the editor or losing context.",
   },
 ];
 

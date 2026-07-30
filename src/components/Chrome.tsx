@@ -83,7 +83,7 @@ const MENUS: {
     label: "Latent Write",
     items: [
       { label: "What it holds for you", href: "#thesis" },
-      { label: "What it doesn't do", href: "#edges" },
+      { label: "What it doesn’t do", href: "#edges" },
       "sep",
       { label: "Download for macOS", href: GITHUB, shortcut: "⌘D" },
     ],
@@ -204,7 +204,7 @@ export function SiteFooter() {
             { label: "Architecture", href: "#architecture" },
             { label: "Custom tools", href: "#architecture" },
             { label: "Renderer workspace", href: "#renderer" },
-            { label: "What it doesn't do", href: "#edges" },
+            { label: "What it doesn’t do", href: "#edges" },
           ],
         },
         {
@@ -216,7 +216,7 @@ export function SiteFooter() {
           ],
         },
       ]}
-      bottom="Built by K. Pie · No account, no subscription, no telemetry"
+      bottom="Built by K. Pie · Free forever, on your machine"
     />
   );
 }
