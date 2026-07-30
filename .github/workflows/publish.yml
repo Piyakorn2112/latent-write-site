@@ -1,0 +1,67 @@
+name: Publish site image
+
+# Builds the static site into an nginx image and pushes it to GHCR.
+#
+# This runs on a GITHUB-HOSTED runner, not the homeserver: the self-hosted
+# runner belongs to the stm-page repo and a user account has no org-level
+# runners, so this repo cannot reach it. Building here and shipping an image
+# means the homeserver only has to pull, which is also the faster half.
+on:
+  push:
+    branches: [main]
+    # Docs-only changes should not rebuild and redeploy the site.
+    paths-ignore:
+      - "**/*.md"
+  workflow_dispatch: {}
+
+concurrency:
+  group: publish-site
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Lets the built-in GITHUB_TOKEN push to GHCR, so no extra secret is
+      # needed for the PUSH. (The pull side, on the homeserver, authenticates
+      # with the read:packages token that repo already holds.)
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          # Two tags: a moving `latest` for the deploy stack to pull, and the
+          # commit sha so a bad deploy can be pinned back to a known image.
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.sha }}
+          # The @stephantechlab kit is private, so `npm ci` inside the build
+          # needs a read:packages token. Passed as a BuildKit secret, never a
+          # build-arg, so it cannot end up in an image layer or in `docker history`.
+          secrets: |
+            gh_token=${{ secrets.PACKAGES_TOKEN }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Summary
+        run: |
+          echo "### Pushed" >> $GITHUB_STEP_SUMMARY
+          echo "- \`${{ env.IMAGE }}:latest\`" >> $GITHUB_STEP_SUMMARY
+          echo "- \`${{ env.IMAGE }}:${{ github.sha }}\`" >> $GITHUB_STEP_SUMMARY
