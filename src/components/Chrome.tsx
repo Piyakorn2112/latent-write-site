@@ -10,6 +10,7 @@ import {
   MenubarShortcut,
 } from "@stephantechlab/ui";
 import { Orb } from "./Orb";
+import { StmCredit } from "./StmCredit";
 
 /* ─────────────────────────────────────────────────────────────────────────
    Chrome — the site's navigation, and the concept the rebuild turns on.
@@ -216,7 +217,12 @@ export function SiteFooter() {
           ],
         },
       ]}
-      bottom="Built by K. Pie · Free forever, on your machine"
+      bottom={
+        <span className="footer-bottom">
+          <span>Built by K. Pie · Free forever, on your machine</span>
+          <StmCredit />
+        </span>
+      }
     />
   );
 }

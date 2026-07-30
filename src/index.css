@@ -694,6 +694,49 @@ main h2:not(.stmkit-text--label) {
   border-radius: var(--radius-pill);
 }
 
+/* The footer's bottom row carries both the sign-off and the maker's mark; they
+   sit apart at width and stack when there is no room. */
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  width: 100%;
+}
+
+/* ── The maker's mark ───────────────────────────────────────────────────── */
+.stm-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  /* Deliberately quiet. This is attribution, not a second logo lockup, and the
+     only reason it is not plain text is that the wordmark is the thing being
+     credited. */
+  color: var(--label);
+}
+.stm-credit__by {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+}
+.stm-credit__mark {
+  display: block;
+  /* The artwork is 806x127, so a height sets the width. 11px puts the wordmark
+     at the same cap height as the mono label beside it. */
+  height: 11px;
+  width: auto;
+  /* Black paths, so the inversion happens on the DARK ground — the opposite way
+     round from the Latent Write wordmark below, which ships white. */
+  opacity: 0.75;
+}
+@media (prefers-color-scheme: dark) {
+  .stm-credit__mark {
+    filter: invert(1);
+    opacity: 0.7;
+  }
+}
+
 /* The wordmark ships white-filled, so it needs inverting on a light page. */
 .wordmark {
   display: block;

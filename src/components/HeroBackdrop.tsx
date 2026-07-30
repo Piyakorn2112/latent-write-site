@@ -174,9 +174,17 @@ export function HeroBackdrop() {
         }
 
         /* ── the drop is INSIDE the keyframes, and has to be ──
-           The art sits a little below centre so its mass leans toward the
-           screenshot without abandoning the headline. 26% was tried and was too
-           far: the ring dropped past the fold and the top of the hero went bare. With align-items:start on
+           CENTRE-RIGHT. The ring is pushed off to the right and left roughly
+           on the vertical centre, so its mass sits beside the copy column rather
+           than under it and the left third of the hero stays open. Two vertical
+           extremes were tried and rejected: 26% dropped the ring past the fold
+           and left the top of the hero bare, and a pure centre put it squarely
+           behind the headline.
+
+           The MASK is not moved with it. That ellipse is centred on the copy,
+           which is centred in the page, so leaving it at 50% is what makes the
+           right-hand shift land in high-alpha territory while the text keeps its
+           quiet floor. Moving both together would have cancelled the effect. With align-items:start on
            the wrapper this translate is the only thing setting the vertical
            position, so the number reads directly instead of being an adjustment
            on top of a centring nobody can see. That offset cannot live in its own
@@ -192,8 +200,8 @@ export function HeroBackdrop() {
            purpose. Custom properties inside keyframes have a patchy history in
            Safari, and this is not a value worth debugging later. */
         @keyframes hero-bg-turn {
-          from { transform: translateY(10%) rotate(0deg); }
-          to { transform: translateY(10%) rotate(360deg); }
+          from { transform: translate(17%, 2%) rotate(0deg); }
+          to { transform: translate(17%, 2%) rotate(360deg); }
         }
         @media (prefers-reduced-motion: reduce) {
           /* Stopping the animation also drops the transform it was carrying, so
@@ -201,7 +209,7 @@ export function HeroBackdrop() {
              for exactly the people who asked for less movement. */
           .hero-bg svg {
             animation: none;
-            transform: translateY(10%);
+            transform: translate(17%, 2%);
           }
         }
 

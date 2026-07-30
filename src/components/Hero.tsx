@@ -3,6 +3,7 @@ import { Download, BookOpen } from "lucide-react";
 import { GITHUB } from "./Chrome";
 import { Shot } from "./Shot";
 import { HeroBackdrop } from "./HeroBackdrop";
+import { StmCredit } from "./StmCredit";
 
 /* ─────────────────────────────────────────────────────────────────────────
    Hero — centred, two lines, and the app cut off by the fold.
@@ -89,6 +90,12 @@ export function Hero() {
           Free · macOS · No account
         </Text>
 
+        {/* The maker's mark, small and in the fine print. A reader deciding
+            whether to trust a desktop app wants to know who made it; a second
+            full logo lockup on the first screen would be competing with the
+            product's own. */}
+        <StmCredit className="hero-stm" />
+
         {/* `priority` because this is the page's LCP image — lazy-loading it
             would be loading the one image the reader is guaranteed to see,
             last. */}
@@ -161,6 +168,8 @@ export function Hero() {
           justify-content: center;
           margin-top: clamp(var(--space-5), 2.5vw, var(--space-7, 1.75rem));
         }
+
+        .hero-stm { margin-top: var(--space-5); }
 
         .hero-fine {
           margin-top: var(--space-3);
