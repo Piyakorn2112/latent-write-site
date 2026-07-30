@@ -123,11 +123,33 @@ export function HeroBackdrop() {
           transform-origin: 50% 50%;
           will-change: transform;
         }
+
+        /* ── the drop is INSIDE the keyframes, and has to be ──
+           The art sits low so its weight gathers around the screenshot rather
+           than around the headline. That offset cannot live in its own
+           transform declaration: the animation also writes transform, and the
+           animated value wins outright, so a separate rule would be silently
+           dropped the moment the turn started. Both keyframes carry it, which
+           keeps it constant while the rotation runs.
+
+           (No backticks in this block. It is a template literal, and one stray
+           backtick closes it and turns the file into a parse error.)
+
+           The literal is repeated rather than held in a custom property on
+           purpose. Custom properties inside keyframes have a patchy history in
+           Safari, and this is not a value worth debugging later. */
         @keyframes hero-bg-turn {
-          to { transform: rotate(360deg); }
+          from { transform: translateY(8%) rotate(0deg); }
+          to { transform: translateY(8%) rotate(360deg); }
         }
         @media (prefers-reduced-motion: reduce) {
-          .hero-bg svg { animation: none; }
+          /* Stopping the animation also drops the transform it was carrying, so
+             the offset is restated here or the art would jump back to centre
+             for exactly the people who asked for less movement. */
+          .hero-bg svg {
+            animation: none;
+            transform: translateY(8%);
+          }
         }
 
         @media (prefers-color-scheme: dark) {
