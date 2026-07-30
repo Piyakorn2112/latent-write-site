@@ -43,7 +43,7 @@ const SCENARIOS: { ref: string; text: string }[] = [
 export function ProblemBand() {
   const { ref, shown } = useReveal();
   return (
-    <section id="problem" className="band band--soft" ref={ref}>
+    <section id="problem" className="band band--soft" ref={ref} data-shown={shown}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "34ch" }}>
           <Text role="heading" as="h2">
@@ -159,7 +159,7 @@ const BLOCKS = [
 export function ShapeBand() {
   const { ref, shown } = useReveal();
   return (
-    <section className="band" ref={ref}>
+    <section className="band" ref={ref} data-shown={shown}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "38ch" }}>
           <Text role="heading" as="h2">

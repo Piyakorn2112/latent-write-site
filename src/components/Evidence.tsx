@@ -47,7 +47,7 @@ export function EvidenceBand() {
   const { ref, shown } = useReveal();
 
   return (
-    <section id="evidence" className="band" ref={ref}>
+    <section id="evidence" className="band" ref={ref} data-shown={shown}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "34ch" }}>
           <Text role="heading" as="h2" style={{ marginTop: "var(--space-3)" }}>
@@ -137,7 +137,7 @@ export function PricingBand() {
   const { ref, shown } = useReveal();
 
   return (
-    <section id="pricing" className="band band--soft" ref={ref}>
+    <section id="pricing" className="band band--soft" ref={ref} data-shown={shown}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "34ch" }}>
           <Text role="heading" as="h2" style={{ marginTop: "var(--space-3)" }}>
@@ -285,7 +285,7 @@ const TECH = [
 export function TechStrip() {
   const { ref, shown } = useReveal(0.2);
   return (
-    <section className="band" ref={ref} style={{ paddingBlock: "clamp(3rem, 6vw, 4.5rem)" }}>
+    <section className="band" ref={ref} data-shown={shown} style={{ paddingBlock: "clamp(3rem, 6vw, 4.5rem)" }}>
       <div className="wrap">
         <Text role="label" tone="muted" as="h2" className="reveal" data-shown={shown}>
           Built with

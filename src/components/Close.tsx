@@ -18,7 +18,7 @@ export function CloseBand() {
   const { ref, shown } = useReveal(0.2);
 
   return (
-    <section className="band" ref={ref} style={{ textAlign: "center" }}>
+    <section className="band" ref={ref} data-shown={shown} style={{ textAlign: "center" }}>
       <div className="wrap wrap--narrow">
         <div className="reveal" data-shown={shown} style={{ display: "grid", placeItems: "center" }}>
           {/* ── the filter lives on the WRAPPER, with room to render into ──
@@ -162,7 +162,7 @@ const EDGES = [
 export function EdgesBand() {
   const { ref, shown } = useReveal(0.15);
   return (
-    <section id="edges" className="band band--soft" ref={ref} style={{ paddingBlock: "clamp(3.5rem, 7vw, 5rem)" }}>
+    <section id="edges" className="band band--soft" ref={ref} data-shown={shown} style={{ paddingBlock: "clamp(3.5rem, 7vw, 5rem)" }}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "40ch" }}>
           <Text role="subheading" as="h2" style={{ marginTop: "var(--space-3)" }}>

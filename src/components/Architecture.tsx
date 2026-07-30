@@ -160,7 +160,7 @@ export function ArchitectureBand() {
   const { ref, shown } = useReveal(0.1);
 
   return (
-    <section id="architecture" className="band" ref={ref}>
+    <section id="architecture" className="band" ref={ref} data-shown={shown}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "36ch" }}>
           <Text role="heading" as="h2" style={{ marginTop: "var(--space-3)" }}>

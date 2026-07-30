@@ -31,7 +31,7 @@ export function IntelligenceBand() {
   const { ref, shown } = useReveal();
 
   return (
-    <section id="intelligence" className="band band--soft" ref={ref}>
+    <section id="intelligence" className="band band--soft" ref={ref} data-shown={shown}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "40ch" }}>
           <Text role="heading" as="h2">
@@ -290,7 +290,7 @@ export function PanelBand() {
   const line = TENSION.map((v, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
 
   return (
-    <section id="panel" className="band" ref={ref}>
+    <section id="panel" className="band" ref={ref} data-shown={shown}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "40ch" }}>
           <Text role="heading" as="h2">
@@ -491,7 +491,7 @@ export function StoryGraphBand() {
   const { ref, shown } = useReveal(0.15);
 
   return (
-    <section id="story-graph" className="band band--soft" ref={ref}>
+    <section id="story-graph" className="band band--soft" ref={ref} data-shown={shown}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "40ch" }}>
           <Text role="heading" as="h2">

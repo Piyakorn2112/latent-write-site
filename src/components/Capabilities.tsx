@@ -91,7 +91,7 @@ export function CapabilitiesBand() {
   const { ref, shown } = useReveal(0.05);
 
   return (
-    <section id="capabilities" className="band" ref={ref}>
+    <section id="capabilities" className="band" ref={ref} data-shown={shown}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "34ch" }}>
           <Text role="heading" as="h2" style={{ marginTop: "var(--space-3)" }}>
@@ -301,7 +301,7 @@ export function RendererBand() {
   const { ref, shown } = useReveal(0.1);
 
   return (
-    <section id="renderer" className="band band--soft rnd" ref={ref}>
+    <section id="renderer" className="band band--soft rnd" ref={ref} data-shown={shown}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "40ch" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>

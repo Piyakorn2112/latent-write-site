@@ -342,7 +342,21 @@ main h2:not(.stmkit-text--label) {
     opacity var(--dur-slower) var(--ease-standard) var(--d, 0ms),
     transform var(--dur-slower) var(--ease-standard) var(--d, 0ms);
 }
-.reveal[data-shown="true"] {
+/* ★ TWO selectors, and the descendant one is the important half.
+   The reveal used to work only when the element itself received
+   data-shown, which meant it silently depended on every component in the
+   chain forwarding unknown props. React drops what it does not recognise, so
+   any component that types its props narrowly ate the attribute and left its
+   subtree permanently at opacity 0 — with no error, no warning, and a
+   perfectly correct-looking DOM. It happened twice: first to the in-page
+   screenshots, then to all four evidence figures, which sat invisible through
+   several passes over this page.
+
+   Marking the SECTION and letting the rule match descendants removes the
+   dependency entirely: a child only has to carry .reveal. The self selector
+   stays so existing direct usages keep working. */
+.reveal[data-shown="true"],
+[data-shown="true"] .reveal {
   opacity: 1;
   transform: none;
 }
