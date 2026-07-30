@@ -22,16 +22,22 @@ import { screenRadiusFor } from "../lib/orbLens";
 
    Reduced motion stops the rotation and leaves the pose.
 
-   ── flat, deliberately ─────────────────────────────────────────────────
-   No blur, no gradient and no mask. The app's language for this object is
-   sharp overlapping sheets, so the sheets stay sharp and flat, and the only
-   thing deciding how present they are is one opacity.
+   ── outlined, deliberately ─────────────────────────────────────────────
+   Stroked, not filled. Six filled sheets at this scale are a lot of colour to
+   put behind a page, and the fix is not to fade them until they are gone: an
+   outline states the same shapes with a fraction of the ink, so it can stay
+   crisp and present instead of becoming a wash. No blur and no gradient FILL
+   either — the only gradient is the mask, which decides how much of each
+   outline shows rather than what colour it is.
    ───────────────────────────────────────────────────────────────────────── */
 
 /** The orb's fixed palette, in the orb's order — logo colours, not tokens. */
 const PETAL_HEXES = ["#1071D8", "#DC7B19", "#009ABC", "#D6363B", "#4F45D8", "#2EA84A"];
 
-const SAMPLES = 72;
+/* Outlines need far more samples than fills did. At 72 the polygon edges are
+   about 17px long once the artwork is 2000px wide, which a filled shape hides
+   completely and a 2.5px stroke traces exactly. This runs once at module load. */
+const SAMPLES = 200;
 const VIEW = 1.24;
 
 /** One settled pose, refracted through the app's own lens, as path data. */
@@ -86,7 +92,19 @@ export function HeroBackdrop() {
         preserveAspectRatio="xMidYMid meet"
       >
         {PATHS.map((d, i) => (
-          <path key={i} d={d} fill={PETAL_HEXES[i]} />
+          <path
+            key={i}
+            d={d}
+            fill="none"
+            stroke={PETAL_HEXES[i]}
+            strokeWidth={3}
+            strokeLinejoin="round"
+            /* Without this the stroke would be scaled by the same factor as the
+               artwork — the viewBox spans 2.48 units across roughly 2000px, so a
+               width set in user units would land near 2000px wide. non-scaling-
+               stroke keeps it an honest 2.5 CSS px at any size. */
+            vectorEffect="non-scaling-stroke"
+          />
         ))}
       </svg>
 
@@ -96,25 +114,56 @@ export function HeroBackdrop() {
           inset: 0;
           z-index: 0;
           pointer-events: none;
+          /* Horizontally centred explicitly. justify-items does the centring on
+             its own; the row is stretched so the vertical position is entirely
+             the transform's business rather than being split between two
+             mechanisms that then have to agree. */
           display: grid;
-          place-items: center;
+          justify-items: center;
+          align-items: start;
           overflow: hidden;
-          opacity: 0.3;
+          /* Near full strength, and that is not a contradiction with wanting
+             this quiet: a 3px outline covers a tiny fraction of the pixels a
+             filled shape does, so the same opacity that made fills a loud wash
+             makes strokes almost invisible. 0.62 was measurably present and
+             visually absent. The MASK is what keeps it out of the way now, not
+             the opacity. */
+          opacity: 0.9;
 
-          /* No mask. The centre used to be cleared out to 34% so nothing sat
-             under the copy, and the result was a backdrop you had to go looking
-             for — a graphic hedged until it stopped being one. The shapes are
-             allowed to run under the text now.
+          /* ── FAINT under the text, FULL at the edges ──
+             A radial mask centred on the copy column. It never reaches zero:
+             the centre holds ~0.42, so the text keeps a real but quiet line
+             behind it rather than sitting in a hole punched out of it, while the
+             rim runs at full strength where there is nothing to read.
 
-             That is safe here for a measurable reason rather than a hopeful one:
-             at 0.3 of a saturated hue on a near-white page the ground shifts by a
-             few percent of luminance, and near-black text on that still clears AA
-             many times over. What the overlap costs is the illusion that the page
-             is flat, which was never worth protecting. */
+             The floor is high BECAUSE these are outlines. A 3px stroke covers a
+             tiny fraction of the pixels a filled shape does, so a floor tuned
+             for fills (0.16, then 0.2) suppressed most of the ring and left two
+             stray arcs on screen — measured across four width/drop combinations
+             before raising it. What is quiet here is the stroke itself, not the
+             mask hiding it.
+
+             The ellipse is centred at 34% of the hero's height, which is where
+             the headline, lede and buttons actually sit, and is fully open by
+             92% so the screenshot is framed by the strongest part of it. */
+          -webkit-mask-image: radial-gradient(
+            110% 88% at 50% 34%,
+            rgba(0, 0, 0, 0.42) 0%,
+            rgba(0, 0, 0, 0.5) 34%,
+            rgba(0, 0, 0, 0.78) 66%,
+            #000 88%
+          );
+          mask-image: radial-gradient(
+            110% 88% at 50% 34%,
+            rgba(0, 0, 0, 0.42) 0%,
+            rgba(0, 0, 0, 0.5) 34%,
+            rgba(0, 0, 0, 0.78) 66%,
+            #000 88%
+          );
         }
 
         .hero-bg svg {
-          width: min(210vh, 160vw);
+          width: min(180vh, 130vw);
           height: auto;
           /* One slow turn. Long enough that it is never the thing you notice,
              short enough that the page is not quite still. Composited: no
@@ -125,8 +174,12 @@ export function HeroBackdrop() {
         }
 
         /* ── the drop is INSIDE the keyframes, and has to be ──
-           The art sits low so its weight gathers around the screenshot rather
-           than around the headline. That offset cannot live in its own
+           The art sits a little below centre so its mass leans toward the
+           screenshot without abandoning the headline. 26% was tried and was too
+           far: the ring dropped past the fold and the top of the hero went bare. With align-items:start on
+           the wrapper this translate is the only thing setting the vertical
+           position, so the number reads directly instead of being an adjustment
+           on top of a centring nobody can see. That offset cannot live in its own
            transform declaration: the animation also writes transform, and the
            animated value wins outright, so a separate rule would be silently
            dropped the moment the turn started. Both keyframes carry it, which
@@ -139,8 +192,8 @@ export function HeroBackdrop() {
            purpose. Custom properties inside keyframes have a patchy history in
            Safari, and this is not a value worth debugging later. */
         @keyframes hero-bg-turn {
-          from { transform: translateY(8%) rotate(0deg); }
-          to { transform: translateY(8%) rotate(360deg); }
+          from { transform: translateY(10%) rotate(0deg); }
+          to { transform: translateY(10%) rotate(360deg); }
         }
         @media (prefers-reduced-motion: reduce) {
           /* Stopping the animation also drops the transform it was carrying, so
@@ -148,7 +201,7 @@ export function HeroBackdrop() {
              for exactly the people who asked for less movement. */
           .hero-bg svg {
             animation: none;
-            transform: translateY(8%);
+            transform: translateY(10%);
           }
         }
 
@@ -156,18 +209,18 @@ export function HeroBackdrop() {
           /* Saturated hues gain contrast fast on near-black, so this is a real
              lift rather than a matched value: the same alpha that reads as a
              confident sheet on white barely registers on the dark ground. */
-          .hero-bg { opacity: 0.4; }
+          .hero-bg { opacity: 0.95; }
         }
 
         /* On a phone the copy column is nearly the full width, so the shapes
            sit under most of the text rather than around it. The ink comes down to
            match, and the ring widens so its flanks stay on screen. */
         @media (max-width: 720px) {
-          .hero-bg { opacity: 0.22; }
+          .hero-bg { opacity: 0.75; }
           .hero-bg svg { width: 235vw; }
         }
         @media (prefers-color-scheme: dark) and (max-width: 720px) {
-          .hero-bg { opacity: 0.34; }
+          .hero-bg { opacity: 0.8; }
         }
       `}</style>
     </div>
