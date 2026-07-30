@@ -26,6 +26,34 @@ import { HeroBackdrop } from "./HeroBackdrop";
      own shapes settle into, in its own colours. See HeroBackdrop.
    ───────────────────────────────────────────────────────────────────────── */
 
+/* ── "Latent", one letter per shape ─────────────────────────────────────
+   The word has exactly six letters and the orb has exactly six shapes, so each
+   letter takes the colour of the shape at its own index, in the orb's own
+   order. That coincidence is the whole reason this works: it is not a rainbow
+   applied to a word, it is the mark spelled out.
+
+   Everything else in the headline stays ink. One coloured word in an otherwise
+   black hook is a single point of colour that the eye lands on; two would be a
+   pattern and neither would be the accent.
+
+   Literal hexes, not the theme tokens — same rule as the orb itself. The logo
+   resolves to the same six values in both schemes. */
+const LATENT_HEXES = ["#1071D8", "#DC7B19", "#009ABC", "#D6363B", "#4F45D8", "#2EA84A"];
+
+function LatentWordmark() {
+  return (
+    // The whole word is announced once; the per-letter spans are decorative
+    // slicing and would otherwise be read out one character at a time.
+    <span aria-label="Latent" role="text" className="hero-latent">
+      {"Latent".split("").map((ch, i) => (
+        <span key={i} aria-hidden style={{ color: LATENT_HEXES[i] }}>
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function Hero() {
   return (
     <header className="hero">
@@ -34,7 +62,9 @@ export function Hero() {
       <div className="wrap hero-inner">
         <h1 className="hero-hook">
           Most editors hold the paragraph.
-          <span className="hero-hook__line2">Latent Write holds the novel.</span>
+          <span className="hero-hook__line2">
+            <LatentWordmark /> Write holds the novel.
+          </span>
         </h1>
 
         {/* One line, and every part of it is a shipped fact. The numbers are at
@@ -110,11 +140,12 @@ export function Hero() {
           text-wrap: balance;
           max-width: 19ch;
         }
-        /* Line two is the turn, so it gets its own line and the accent. */
-        .hero-hook__line2 {
-          display: block;
-          color: var(--accent);
-        }
+        /* Line two is the turn, so it gets its own line. It used to take the
+           accent colour wholesale; the colour now lives in the six letters of
+           'Latent' instead, which is a sharper place to spend it. */
+        .hero-hook__line2 { display: block; }
+        /* The per-letter spans inherit the bold weight; nothing else needed. */
+        .hero-latent { white-space: nowrap; }
 
         .hero-proof {
           margin-top: clamp(var(--space-4), 2vw, var(--space-5));
@@ -145,7 +176,15 @@ export function Hero() {
           margin-top: clamp(var(--space-6), 4vw, var(--space-10));
           width: min(1120px, 100%);
           align-self: center;
-          box-shadow: var(--shadow-pop);
+          /* Lighter and much wider than --shadow-pop. That token is tuned for a
+             small floating control; on a 1120px window the same alpha and
+             offset read as a hard dark band under the frame. Large surfaces
+             want a long, low-alpha throw — and per the banding rule, alpha x
+             backdrop-luma must stay under the blur radius or an 8-bit gradient
+             contours. */
+          box-shadow:
+            0 1px 2px rgba(10, 10, 15, 0.04),
+            0 18px 50px -24px rgba(10, 10, 15, 0.16);
           /* Only the top corners are ever seen; rounding the bottom pair would
              round a corner that is not on screen. */
           border-radius: var(--radius-lg) var(--radius-lg) 0 0;

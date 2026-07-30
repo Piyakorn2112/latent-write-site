@@ -101,45 +101,53 @@ export function HeroBackdrop() {
           overflow: hidden;
         }
         .hero-bg svg {
-          /* ── the scale is DERIVED, not picked ──
-             The orb's empty centre has a radius of about 0.30 in p-space
-             (RING_R 0.556 minus MAJOR 0.255) against a 2.48-unit viewBox, so
-             the hole is roughly 24% of whatever width this element takes. The
-             copy column it has to clear is about 700px at desktop, so the art
-             has to run near 2900px — far wider than the window, which is the
-             point: the ring crops off both edges and only the flat sheets and
-             the opening they leave are on screen.
+          /* ── placed behind the SCREENSHOT, not behind the type ──
+             The art used to be scaled up until its empty centre could hold the
+             whole copy column, which meant running it near 2900px and cropping
+             everything but four abstract corners. Sitting behind the capture
+             instead, it does not have to clear anything: the window is opaque
+             and covers the middle by itself. So the mark can come back down to
+             a size where it still reads AS the mark, fanning out around and
+             above the window like light coming off it.
 
-             At the earlier 155vw the hole came out around 400px and the
-             headline sat ON the shapes rather than inside the gap. */
-          width: min(300vh, 215vw);
+             The offset puts the ring's centre on the window rather than on the
+             headline; the shapes then break the frame at its top corners,
+             which is what ties the two together instead of leaving a graphic
+             floating behind a rectangle. */
+          /* Sized against the WINDOW, not the viewport. The capture is 1120px
+             wide; the ring's radius is about 33% of this element's width
+             (RING_R 0.556 + MAJOR 0.255, over a 2.48-unit viewBox), so the art
+             has to run past ~1700px before any shape clears the window's edge
+             at all. At 118vw it did not, and the whole thing disappeared behind
+             the frame with one green sliver showing.
+
+             At this width the ring's flanks sit outside the window on both
+             sides and its upper arc breaks just above the title bar, which is
+             what makes the mark and the product read as one object instead of a
+             graphic parked behind a rectangle. */
+          width: min(230vh, 172vw);
           height: auto;
-          /* Pulled up so the opening lands on the headline and buttons rather
-             than on the screenshot, which brings its own surface. */
-          transform: translateY(-11%);
-          /* Lower than before because the shapes now cover far more area, and
-             a wash reads by total ink, not by alpha. */
-          opacity: 0.085;
+          transform: translateY(22%);
+          opacity: 0.1;
         }
         @media (prefers-color-scheme: dark) {
           /* Only a touch above the light value, NOT the usual big lift. A
              saturated hue on near-black gains contrast fast, and at this size
              the sheets are most of the screen — at 0.15 they stopped reading as
              the mark and started reading as coloured blobs behind the type. */
-          .hero-bg svg { opacity: 0.105; }
+          .hero-bg svg { opacity: 0.16; }
         }
         /* On a phone the ring cannot be both outside the text and on screen —
            the column is nearly the full width. Push it further out and drop it
            back so it reads as a corner detail instead of a halo behind type. */
+        /* On a phone the window is nearly the full width, so the art sits
+           mostly behind it. Widen and drop it so the parts that DO show are the
+           shapes breaking past the frame rather than a band above it. */
         @media (max-width: 720px) {
           .hero-bg svg {
-            width: 230vw;
-            transform: translateY(-22%);
-            opacity: 0.07;
+            width: 260vw;
+            transform: translateY(26%);
           }
-        }
-        @media (prefers-color-scheme: dark) and (max-width: 720px) {
-          .hero-bg svg { opacity: 0.13; }
         }
       `}</style>
     </div>
