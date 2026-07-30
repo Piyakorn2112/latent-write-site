@@ -116,7 +116,7 @@ const BLOCKS = [
     icon: PenLine,
     label: "The surface",
     title: "A page that quietly watches itself.",
-    body: "Type. The text stays clean. In the background, eight subsystems are reading along — naming characters, tracking who spoke, watching for scenes that drift. The highlight layer paints the active paragraph live; everything else settles in 44–58 ms.",
+    body: "Type. The text stays clean. In the background, eight subsystems are reading along — naming characters, tracking who spoke, watching for scenes that drift. The highlight layer paints the active paragraph live, and the rest settles in about 44 ms without you asking for anything.",
   },
   {
     icon: Brain,

@@ -21,9 +21,10 @@ const FIGURES = [
     emphasis: true,
   },
   {
-    label: "Low-mode keystroke",
+    label: "The pass that runs as you type",
     value: "44 ms",
-    caption: "Average analysis cost per chapter in distraction-free mode. Default mode runs at 58 ms.",
+    caption:
+      "Average cost per chapter for the fast pass. The deep pass follows 1.6 s after you stop and replaces it.",
   },
   {
     label: "Subsystems, one state root",
@@ -100,9 +101,14 @@ export function EvidenceBand() {
    Free and Pro.
    ═════════════════════════════════════════════════════════════════════════ */
 
+/* ★ Neither list mentions intelligence MODES any more, and that is the point:
+   the app dropped the picker. There is no low/default/high to choose on either
+   tier — it runs fast while the keys are moving and converges to full depth
+   when they stop. A pricing table is the last place a removed feature should
+   survive, because it is the one place a reader treats as a contract. */
 const FREE = [
   "Full offline editor & live highlights",
-  "Auto intelligence mode",
+  "Fast while you type, full depth when you pause",
   "World data, story graph & timeline",
   "Adaptive annotation learning",
   "Use imported community tools",
@@ -110,8 +116,8 @@ const FREE = [
 ];
 
 const PRO = [
-  "Manual intelligence modes (low / default / high)",
   "Deeper, full-depth chapter analysis",
+  "Background story-graph NLP",
   "Claude renderer & agentic pipeline",
   "Create, share & import custom tools",
   "Priority analysis on idle pre-scan",
