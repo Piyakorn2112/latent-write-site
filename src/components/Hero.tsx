@@ -1,78 +1,67 @@
-import { Button, HeroScrollIndicator, Text } from "@stephantechlab/ui";
+import { Button, Text } from "@stephantechlab/ui";
 import { Download, BookOpen } from "lucide-react";
 import { GITHUB } from "./Chrome";
 import { Shot } from "./Shot";
-import { E } from "./Marks";
+import { HeroBackdrop } from "./HeroBackdrop";
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Hero.
+   Hero — centred, two lines, and the app cut off by the fold.
 
-   The first screen is a manuscript open in Latent Write, and the manuscript's
-   opening lines are the pitch — wearing the editor's own marks. No screenshot,
-   no video, no "watch it work": the visitor is already looking at it working,
-   and the entity washes on "two hundred characters" and "chapter eighty-nine"
-   are the feature, live, in the sentence that claims it.
+   The composition is deliberate on three counts:
 
-   The mark is NOT repeated here — it already sits in the nav bar, which is
-   visible from the first frame. The hero's job is one claim, one line of proof
-   and one button, with the product beside it.
+   · THE HOOK IS TWO LINES. It was five, wearing entity marks, set in the prose
+     register. That version demonstrated the product inside the headline, which
+     is a clever thing to do and the wrong thing to open with — a reader
+     arriving cold needs the claim before the evidence. The marks now live
+     where they belong: in the screenshot, which is the real thing anyway.
 
-   The headline is set in the PROSE register (Georgia) rather than the chrome
-   one, because it is manuscript text. That is what makes the type read as a
-   page being written rather than as a marketing headline placed on top of a
-   product shot.
+   · THE APP IS HALF VISIBLE. The capture sits centred and runs off the bottom
+     of the first screen. A product shot that fits entirely above the fold has
+     told you it is a picture; one the fold cuts reads as a window into
+     something that continues, and that is the strongest possible reason to
+     scroll — which is why the scroll indicator is gone. A cue pointing down at
+     content that is already visibly continuing is noise.
+
+   · THE BACKDROP IS THE LOGO. Six soft lights at the exact positions the orb's
+     own shapes settle into, in its own colours. See HeroBackdrop.
    ───────────────────────────────────────────────────────────────────────── */
 
 export function Hero() {
   return (
     <header className="hero">
-      <div className="wrap hero-grid" style={{ width: "100%" }}>
-        <div className="hero-copy">
-          {/* No mark here. The orb is already in the nav bar, two hundred
-              pixels above and permanently on screen; repeating it at the top of
-              the copy column made the first screen open with the same object
-              twice and pushed the headline down for nothing. */}
-          <h1 className="hero-title">
-            Most editors hold the paragraph you’re in.
-            <span className="hero-title__rest">
-              {" "}
-              Latent Write holds the rest of the novel — the{" "}
-              <E h="blue" title="Character · 214 found">two hundred characters</E>, the{" "}
-              <E h="cyan" title="Timeline · spans 6 months">
-                timeline that bends across six months
-              </E>
-              , the image you planted in{" "}
-              <E h="indigo" title="Chapter 12 · anchor">chapter twelve</E> that finally pays
-              off in <E h="orange" title="Chapter 89 · payoff">chapter eighty-nine</E>.
-            </span>
-          </h1>
+      <HeroBackdrop />
 
-          {/* One line of proof rather than three. Everything in it is a
-              measured number or a shipped fact; the detail is at #evidence, and
-              a hero that tries to carry the detail stops being a hero. */}
-          <Text role="callout" tone="muted" className="hero-proof">
-            A full-length novel was drafted, reviewed and assembled through it.
-          </Text>
+      <div className="wrap hero-inner">
+        <h1 className="hero-hook">
+          Most editors hold the paragraph.
+          <span className="hero-hook__line2">Latent Write holds the novel.</span>
+        </h1>
 
-          <div className="hero-cta">
-            <Button asChild icon={<Download size={16} />}>
-              <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-                Download for macOS
-              </a>
-            </Button>
-            <Button asChild variant="secondary" icon={<BookOpen size={16} />}>
-              <a href="#intelligence">See it read a chapter</a>
-            </Button>
-          </div>
+        {/* One line, and every part of it is a shipped fact. The numbers are at
+            #evidence; a hero that carries the detail stops being a hero. */}
+        <Text role="callout" tone="muted" as="p" className="hero-proof">
+          A full-length novel was drafted, reviewed and assembled through it.
+          Local-first, on your machine, with nothing sent to a server.
+        </Text>
 
-          <Text role="caption" tone="faint" className="hero-fine">
-            Free · Local-first · macOS
-          </Text>
+        <div className="hero-cta">
+          <Button asChild size="lg" icon={<Download size={17} />}>
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer">
+              Download for macOS
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="secondary" icon={<BookOpen size={17} />}>
+            <a href="#intelligence">See it read a chapter</a>
+          </Button>
         </div>
 
-        {/* The real thing, under the app's own menu bar. `priority` because
-            this is the page's LCP image — lazy-loading it would be loading the
-            one image the reader is guaranteed to look at, last. */}
+        <Text role="caption" tone="faint" as="p" className="hero-fine">
+          Free · macOS · No account
+        </Text>
+
+        {/* `priority` because this is the page's LCP image — lazy-loading it
+            would be loading the one image the reader is guaranteed to see,
+            last. */}
         <Shot
           src="app-screenshot-1"
           alt="Chapter 21 open in Latent Write, with the live highlight layer marking dialogue, action beats, entities and scene labels"
@@ -82,85 +71,54 @@ export function Hero() {
         />
       </div>
 
-      <HeroScrollIndicator label="Scroll" />
-
       <style>{`
         .hero {
           position: relative;
           min-height: 100dvh;
+          /* The clip that cuts the capture in half. */
+          overflow: hidden;
           display: flex;
           flex-direction: column;
-          justify-content: center;
-          overflow: hidden;
-          padding-block: clamp(6rem, 12vh, 9rem) clamp(5rem, 10vh, 7rem);
+          justify-content: flex-start;
+          padding-top: clamp(6.5rem, 14vh, 10rem);
+          isolation: isolate;
         }
 
-        .hero-copy { max-width: 40rem; }
-
-
-        .hero-shot {
-          margin-top: clamp(var(--space-8), 5vw, var(--space-16));
-          /* The one place a shadow is allowed: this window is the page's
-             floating object, which is exactly the case the kit reserves
-             elevation for. Every other surface on the site stays flat. */
-          box-shadow: var(--shadow-pop);
-        }
-        /* A menu bar is a pointer-and-keyboard pattern. Below this width the
-           kit's Nav is the navigation, so the bar would only be decoration —
-           the traffic lights alone still read as a window. */
-        @media (max-width: 860px) {
-          .hero-shot .stmkit-menubar { display: none; }
+        .hero-inner {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
         }
 
-        /* ── Wide: the app BLEEDS off the right edge ──────────────────────
-           Stacked, the capture lands below the fold and the first screen is
-           all type — a product page whose first screen contains no product.
-           Side by side it would have to shrink to about 45% width, at which
-           point the editor's own type is illegible and the shot proves
-           nothing. Bleeding it off the edge keeps the app at a size where the
-           prose and the marks are readable, and the crop reads as a window
-           continuing past the frame rather than a shrunken thumbnail.
-
-           This is why the captures must carry no baked border or rounded
-           corner: a cropped edge has to be a cut, not a severed outline. */
-        @media (min-width: 1080px) {
-          .hero-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-            gap: clamp(2rem, 4vw, 3.5rem);
-            align-items: center;
-          }
-          .hero-shot {
-            margin-top: 0;
-            /* Out to the viewport edge, then past it. The hero clips. */
-            margin-right: calc(50% - 50vw);
-            /* Held above the column width so the capture keeps its real scale
-               instead of being squeezed by the grid track. */
-            min-width: 62vw;
-            border-radius: var(--radius-lg) 0 0 var(--radius-lg);
-          }
-        }
-
-        /* Manuscript register, at display size. Georgia rather than Inter
-           because this IS the novel's first line, not a headline about it. */
-        .hero-title {
+        /* The manuscript register, at weight. Georgia is the voice the whole
+           page is written in and the voice the editor sets prose in, so the
+           hook stays in it — bold rather than swapped for a sans, which would
+           make the loudest line on the page the one thing not speaking the
+           product's language. Georgia's bold is genuinely heavy, so the
+           tracking comes in a little to stop it setting loose at display size. */
+        .hero-hook {
           font-family: var(--font-prose);
-          font-weight: 400;
-          /* Sized so the whole copy column — mark, headline, proof, buttons —
-             clears a 900px viewport with the capture beside it. It was 2.6rem,
-             which ran the last line off the bottom of the fold on a laptop. */
-          font-size: clamp(1.2rem, 2.3vw, 1.85rem);
-          line-height: 1.45;
-          letter-spacing: -0.015em;
+          font-weight: 700;
+          font-size: clamp(1.9rem, 5vw, 3.6rem);
+          line-height: 1.1;
+          letter-spacing: -0.022em;
           color: var(--fg);
-          max-width: 32ch;
-          text-wrap: pretty;
+          text-wrap: balance;
+          max-width: 19ch;
         }
-        .hero-title__rest { color: var(--muted); }
+        /* Line two is the turn, so it gets its own line and the accent. */
+        .hero-hook__line2 {
+          display: block;
+          color: var(--accent);
+        }
 
         .hero-proof {
-          margin-top: clamp(var(--space-5), 3vw, var(--space-8));
-          max-width: 54ch;
+          margin-top: clamp(var(--space-4), 2vw, var(--space-5));
+          max-width: 52ch;
           font-family: var(--font-prose);
           line-height: var(--leading-relaxed);
         }
@@ -169,13 +127,34 @@ export function Hero() {
           display: flex;
           flex-wrap: wrap;
           gap: var(--space-3);
-          margin-top: clamp(var(--space-6), 3vw, var(--space-8));
+          justify-content: center;
+          margin-top: clamp(var(--space-5), 2.5vw, var(--space-7, 1.75rem));
         }
+
         .hero-fine {
-          display: block;
-          margin-top: var(--space-4);
+          margin-top: var(--space-3);
           font-family: var(--font-mono);
           letter-spacing: 0.04em;
+        }
+
+        /* Centred, wide, and deliberately taller than the room left below it.
+           The width is what guarantees the cut: at this size the 2880x1800
+           capture is ~700px tall against roughly 350px of remaining viewport,
+           so the fold lands near its middle at a normal laptop height. */
+        .hero-shot {
+          margin-top: clamp(var(--space-6), 4vw, var(--space-10));
+          width: min(1120px, 100%);
+          align-self: center;
+          box-shadow: var(--shadow-pop);
+          /* Only the top corners are ever seen; rounding the bottom pair would
+             round a corner that is not on screen. */
+          border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+          border-bottom: 0;
+        }
+        /* A menu bar is a pointer-and-keyboard pattern; below this width the
+           kit's Nav is the navigation and the bar would be pure decoration. */
+        @media (max-width: 860px) {
+          .hero-shot .stmkit-menubar { display: none; }
         }
       `}</style>
     </header>
