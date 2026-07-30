@@ -1,0 +1,239 @@
+import { Surface, Text, Divider } from "@stephantechlab/ui";
+import { PenLine, Brain, Workflow } from "lucide-react";
+import { useReveal, stagger } from "../lib/useReveal";
+
+/* ─────────────────────────────────────────────────────────────────────────
+   The narrative arc: the problem, the shape of the tool, the thesis.
+
+   The Problem band is deliberately the ONE stretch of prose on this page that
+   wears no marks. Four scenarios, plain, unhelped — which is what a novel in
+   any other editor looks like. Everything after #intelligence is marked. That
+   contrast is the argument the page is making, so it is built into the
+   typography rather than asserted in a sentence.
+   ───────────────────────────────────────────────────────────────────────── */
+
+const SCENARIOS = [
+  "By chapter forty, you can’t remember which minor character you named in chapter nine.",
+  "The image you planted as foreshadowing in chapter twelve is supposed to pay off in chapter eighty-nine. You hope you’ll remember.",
+  "Your timeline assumes the war started in autumn. Three chapters in book two assume it started in spring.",
+  "A scene from chapter six contradicts a scene from chapter ninety-three. Neither of you knew until a beta reader pointed it out.",
+];
+
+export function ProblemBand() {
+  const { ref, shown } = useReveal();
+  return (
+    <section id="problem" className="band band--soft" ref={ref}>
+      <div className="wrap">
+        <div className="reveal" data-shown={shown} style={{ maxWidth: "34ch" }}>
+          <Text role="heading" as="h2">
+            A long novel outruns the writer who started it.
+          </Text>
+        </div>
+
+        <p
+          className="lede reveal"
+          data-shown={shown}
+          style={{ ...stagger(1), marginTop: "var(--space-6)" }}
+        >
+          Every editor on the market is built for the paragraph in front of you.
+          But long-form fiction is held together by everything you can’t see at
+          once — the names, the timeline, the throughlines, the implicit contract
+          with the reader on page one that you still have to honour on page nine
+          hundred.
+        </p>
+
+        {/* Four unmarked fragments. Numbered in the mono register so the
+            typography says "these are cases", and set in prose so they read as
+            manuscript rather than as feature bullets. */}
+        <ol className="scenarios" style={{ marginTop: "clamp(3rem, 5vw, 4.5rem)" }}>
+          {SCENARIOS.map((s, i) => (
+            <li
+              key={s}
+              className="reveal scenario"
+              data-shown={shown}
+              style={stagger(i + 2)}
+            >
+              <span className="scenario__n">{String(i + 1).padStart(2, "0")}</span>
+              <p className="scenario__body">{s}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div
+          className="reveal"
+          data-shown={shown}
+          style={{ ...stagger(6), marginTop: "clamp(3rem, 5vw, 4.5rem)", maxWidth: "44ch" }}
+        >
+          <Divider />
+          <Text
+            role="subheading"
+            as="p"
+            style={{
+              marginTop: "var(--space-6)",
+              fontFamily: "var(--font-prose)",
+              fontWeight: 400,
+            }}
+          >
+            A novel needs an editor that knows the whole novel.
+          </Text>
+        </div>
+      </div>
+
+      <style>{`
+        .scenarios {
+          list-style: none;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+          gap: clamp(1.5rem, 3vw, 2.5rem);
+        }
+        .scenario {
+          padding-left: var(--space-4);
+          border-left: 1px solid var(--border-strong);
+        }
+        .scenario__n {
+          display: block;
+          font-family: var(--font-mono);
+          font-size: var(--text-2xs);
+          letter-spacing: var(--tracking-wide);
+          color: var(--label);
+          margin-bottom: var(--space-3);
+        }
+        .scenario__body {
+          font-family: var(--font-prose);
+          font-size: var(--text-sm);
+          line-height: var(--leading-relaxed);
+          color: var(--fg);
+        }
+      `}</style>
+    </section>
+  );
+}
+
+/* ── The shape of the tool ─────────────────────────────────────────────── */
+
+const BLOCKS = [
+  {
+    icon: PenLine,
+    label: "The surface",
+    title: "A page that quietly watches itself.",
+    body: "Type. The text stays clean. In the background, eight subsystems are reading along — naming characters, tracking who spoke, watching for scenes that drift. The highlight layer paints the active paragraph live; everything else settles in 44–58 ms.",
+  },
+  {
+    icon: Brain,
+    label: "The memory",
+    title: "Your novel, remembered.",
+    body: "World-data extraction finds every character, place and faction. The story graph maps how chapters connect. Adaptive annotation learns from a single correction. The editor's understanding of your novel deepens with each chapter you write.",
+  },
+  {
+    icon: Workflow,
+    label: "The pipeline",
+    title: "Renderer, sitting next to the page.",
+    body: "The full Renderer framework lives inside the workspace. Claude sessions, slash commands, the project file tree. Draft, review, assemble — without leaving the editor or losing context.",
+  },
+];
+
+export function ShapeBand() {
+  const { ref, shown } = useReveal();
+  return (
+    <section className="band" ref={ref}>
+      <div className="wrap">
+        <div className="reveal" data-shown={shown} style={{ maxWidth: "38ch" }}>
+          <Text role="heading" as="h2" style={{ marginTop: "var(--space-3)" }}>
+            A writing surface, an analyst and a production pipeline.{" "}
+            <span style={{ color: "var(--muted)" }}>One window.</span>
+          </Text>
+        </div>
+
+        <div className="grid grid--3" style={{ marginTop: "clamp(2.5rem, 5vw, 4rem)" }}>
+          {BLOCKS.map((b, i) => (
+            <Surface
+              key={b.label}
+              material="none"
+              border
+              radius="lg"
+              padding={6}
+              className="reveal"
+              data-shown={shown}
+              style={stagger(i, 90)}
+            >
+              <div className="block__head">
+                <b.icon size={16} />
+                <Text role="caption" tone="muted" as="span" style={{ fontWeight: 500 }}>
+                  {b.label}
+                </Text>
+              </div>
+              <Text role="subheading" as="h3" style={{ marginBottom: "var(--space-3)" }}>
+                {b.title}
+              </Text>
+              <p
+                style={{
+                  fontFamily: "var(--font-prose)",
+                  fontSize: "var(--text-sm)",
+                  lineHeight: "var(--leading-relaxed)",
+                  color: "var(--muted)",
+                }}
+              >
+                {b.body}
+              </p>
+            </Surface>
+          ))}
+        </div>
+      </div>
+
+      <style>{`
+        .block__head {
+          display: flex;
+          align-items: center;
+          gap: var(--space-2);
+          margin-bottom: var(--space-5);
+          color: var(--accent);
+        }
+      `}</style>
+    </section>
+  );
+}
+
+/* ── The thesis ────────────────────────────────────────────────────────── */
+
+export function ThesisBand() {
+  const { ref, shown } = useReveal(0.3);
+  return (
+    <section id="thesis" className="band" ref={ref}>
+      <div className="wrap wrap--narrow">
+        <blockquote
+          className="reveal"
+          data-shown={shown}
+          style={{
+            fontFamily: "var(--font-prose)",
+            fontSize: "clamp(1.15rem, 2.4vw, 1.6rem)",
+            lineHeight: 1.6,
+            letterSpacing: "-0.01em",
+            color: "var(--fg)",
+            borderLeft: "2px solid var(--accent)",
+            paddingLeft: "clamp(1.25rem, 3vw, 2rem)",
+          }}
+        >
+          Eight subsystems share one state root, and everything they read and
+          write is just files in your directory. Nothing about your novel lives
+          somewhere you can’t open.
+        </blockquote>
+        <Text
+          role="label"
+          tone="faint"
+          as="p"
+          className="reveal"
+          data-shown={shown}
+          style={{
+            ...stagger(1),
+            marginTop: "var(--space-8)",
+            paddingLeft: "clamp(1.25rem, 3vw, 2rem)",
+            fontFamily: "var(--font-mono)",
+            letterSpacing: "var(--tracking-wide)",
+          }}
+        >
+          Editor · Analysis · World Data · Story Graph · Adaptive · Renderer · Glass · Shell
+        </Text>
+      </div>
+    </section>
+  );
+}

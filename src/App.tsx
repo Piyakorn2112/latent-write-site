@@ -1,81 +1,60 @@
-import { HeroSection } from "./components/HeroSection";
-import { ProblemSection } from "./components/ProblemSection";
-import { ArgumentSection } from "./components/ArgumentSection";
-import { VisionSection } from "./components/VisionSection";
-import { IntelligenceShowcase } from "./components/IntelligenceShowcase";
-import { WidgetGallery } from "./components/WidgetGallery";
-import { TimelineShowcase } from "./components/TimelineShowcase";
-import { SystemsSection } from "./components/SystemsSection";
-import { FeaturesSection } from "./components/FeaturesSection";
-import { RendererSection } from "./components/RendererSection";
-import { ProofSection } from "./components/ProofSection";
-import { PricingSection } from "./components/PricingSection";
-import { TechSection } from "./components/TechSection";
-import { CTASection } from "./components/CTASection";
-import { Disclaimer } from "./components/Disclaimer";
-import { Navbar } from "./components/Navbar";
-import { Footer } from "./components/Footer";
+import { TooltipProvider } from "@stephantechlab/ui";
+import { SiteNav, SiteFooter } from "./components/Chrome";
+import { Hero } from "./components/Hero";
+import { ProblemBand, ShapeBand, ThesisBand } from "./components/Narrative";
+import { IntelligenceBand, PanelBand, StoryGraphBand } from "./components/Intelligence";
+import { ArchitectureBand } from "./components/Architecture";
+import { CapabilitiesBand, RendererBand } from "./components/Capabilities";
+import { EvidenceBand, PricingBand, TechBand } from "./components/Evidence";
+import { CloseBand, EdgesBand } from "./components/Close";
 
-function App() {
+/* ─────────────────────────────────────────────────────────────────────────
+   The page, in the order it argues.
+
+     Hero          the product, working, with the pitch as its manuscript
+     Problem       four unmarked scenarios — the only bare prose on the page
+     Shape         surface · memory · pipeline
+     Thesis        eight subsystems, one folder
+     Intelligence  the marks, including the uncertainty
+     Panel         the live widgets
+     Story graph   the whole novel on one tension curve
+     Architecture  a novel is a folder, and you can add tools to it
+     Capabilities  six things it does, each with its readout
+     Renderer      the pipeline that lives inside
+     Evidence      the figures
+     Pricing       free, and Pro
+     Tech          the quiet credit
+     Close         the orb, thinking
+     Edges         what it doesn't do
+
+   The bands alternate ground (`band--soft`) rather than sitting on one flat
+   field, which is what gives a long single-page site a pulse.
+   ───────────────────────────────────────────────────────────────────────── */
+
+export default function App() {
   return (
-    <>
-      <Navbar />
+    // The kit's Tooltip and Menubar contents are portalled; the provider has to
+    // sit above everything that renders them.
+    <TooltipProvider>
+      <SiteNav />
       <main>
-        <HeroSection />
-
-        {/* Tension: the problem long-form fiction has */}
-        <ProblemSection />
-
-        {/* Approach: how the editor is shaped */}
-        <ArgumentSection />
-
-        {/* The thesis statement */}
-        <VisionSection />
-
-        {/* Show the product working — the core "story intelligence" */}
-        <div id="intelligence">
-          <IntelligenceShowcase />
-          <WidgetGallery />
-          <TimelineShowcase />
-        </div>
-
-        {/* How it's built */}
-        <div id="architecture">
-          <SystemsSection />
-        </div>
-
-        {/* What it does, in depth */}
-        <div id="features">
-          <FeaturesSection />
-        </div>
-
-        {/* The pipeline inside the workspace */}
-        <div id="renderer">
-          <RendererSection />
-        </div>
-
-        {/* Evidence: a working pipeline */}
-        <div id="proof">
-          <ProofSection />
-        </div>
-
-        {/* Free vs Pro — local-first licensing */}
-        <div id="pricing">
-          <PricingSection />
-        </div>
-
-        {/* Quiet credit */}
-        <TechSection />
-
-        {/* The close */}
-        <CTASection />
-
-        {/* Honest about what it isn't */}
-        <Disclaimer />
+        <Hero />
+        <ProblemBand />
+        <ShapeBand />
+        <ThesisBand />
+        <IntelligenceBand />
+        <PanelBand />
+        <StoryGraphBand />
+        <ArchitectureBand />
+        <CapabilitiesBand />
+        <RendererBand />
+        <EvidenceBand />
+        <PricingBand />
+        <TechBand />
+        <CloseBand />
+        <EdgesBand />
       </main>
-      <Footer />
-    </>
+      <SiteFooter />
+    </TooltipProvider>
   );
 }
-
-export default App;

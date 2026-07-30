@@ -1,3 +1,28 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Latent Write — the site.
+
+   Chrome, controls and layout come from @stephantechlab/ui (the STM design
+   language). What this file adds is the PRODUCT's own language on top:
+
+     · the two registers — Inter for chrome, Georgia for manuscript prose.
+       The app splits type this way and it is the split that makes the page
+       read as an editor rather than as a landing page.
+     · the MARK SYSTEM — the editor's live highlight layer, as CSS. The
+       confidence taxonomy (certain / likely / unsure) and the entity wash
+       are the product; the page wears them on its own prose so that reading
+       it IS the demo.
+     · the iOS speaker palette, which is what colours those marks.
+
+   NOT here, deliberately: liquid glass. No backdrop-filter surfaces, no
+   specular ::before ring, no glass pills. The kit's flat discipline holds —
+   depth is a hairline plus a faint tint, and a shadow is reserved for
+   something genuinely tactile or floating.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@import "@stephantechlab/ui/fonts.css";
+@import "@stephantechlab/ui/tokens.css";
+@import "@stephantechlab/ui/styles.css";
+
 @font-face {
   font-family: "Nasalization";
   src: url("/fonts/nasalization.otf") format("opentype");
@@ -7,329 +32,439 @@
 }
 
 :root {
-  --bg: #f2f2f2;
-  --font-display: "Nasalization", var(--font-ui);
-  --bg-glass: rgba(248, 248, 248, 0.65);
-  --bg-glass-hover: rgba(250, 250, 250, 0.78);
-  --border-glass: rgba(255, 255, 255, 0.6);
-  --border-glass-grad: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.38) 18%,
-    rgba(255, 255, 255, 0.07) 45%,
-    rgba(255, 255, 255, 0) 80%,
-    rgba(255, 255, 255, 0.28) 100%
-  );
-  --shadow-glass: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.07);
-  --shadow-glass-hover: 0 5px 12px rgba(0, 0, 0, 0.035),
-    0 0 1px rgba(0, 0, 0, 0.08);
-  --text: #1a1a1a;
-  --text-secondary: #555;
-  --text-tertiary: #999;
-  --text-body: #37352f;
-  --font-body: "Georgia", "Times New Roman", serif;
-  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  --border: rgba(0, 0, 0, 0.08);
-  --btn-radius: 9999px;
-  --pill-radius: 9999px;
-  --card-radius: 23px;
+  /* ── The accent IS the orb's blue ───────────────────────────────────────
+     #1071D8 is `IOS_COLORS.blue.text` out of the app's own palette.ts — the
+     same value the orb's first shape is painted with, and the same one the
+     editor uses for a character it is certain about. The site's accent being
+     literally the product's blue is what keeps the mark, the CTA and the
+     marked-up prose reading as one system rather than three. */
+  --accent: #1071d8;
 
-  /* ─── Primary palette — the hero / auto-mode color system ─── */
-  --c-indigo:     #1D3DE0;
-  --c-blue:       #5E7FFF;
-  --c-periwinkle: #78A0FF;
-  --c-ice:        #A8E4FF;
-  --c-violet:     #8C64F0;
-  --c-pink:       #E0A8CD;
-  --c-blush:      #F3ECEE;
+  /* The manuscript register. Georgia because that is what the editor sets
+     prose in — a serif at a reading measure, next to Inter chrome. */
+  --font-prose: "Georgia", "Times New Roman", serif;
+  --font-display: "Nasalization", var(--font-sans);
 
-  --accent:           #3D5BEF;
-  --accent-light:     #5E7FFF;
-  --accent-saturated: #1D3DE0;
-  --accent-violet:    #8C64F0;
-  --accent-pink:      #E08EDB;
-  --orb-color:        #3D5BEF;
+  /* ── The iOS speaker palette (src/lib/palette.ts, `text` column) ────────
+     Ten hues, assigned to a name by hash so a cast list stays colour-stable
+     while it grows. These are the light-mode `text` values: calibrated DOWN
+     from the raw iOS spec so they don't glare on a white page. */
+  --ios-red: #d6363b;
+  --ios-orange: #dc7b19;
+  --ios-yellow: #b68b00;
+  --ios-green: #2ea84a;
+  --ios-mint: #00a696;
+  --ios-teal: #00a1ab;
+  --ios-cyan: #009abc;
+  --ios-blue: #1071d8;
+  --ios-indigo: #4f45d8;
+  --ios-purple: #a828b8;
 
-  --grad-primary: linear-gradient(
-    110deg,
-    var(--c-indigo) 0%,
-    var(--c-blue) 32%,
-    var(--c-violet) 68%,
-    var(--c-pink) 100%
-  );
+  /* Renderer's own amber. It is a separate product living inside the app, so
+     it keeps its own accent instead of borrowing this site's. */
+  --renderer: #ff9c00;
 
-  /* inner-glow used on hover (replaces the old outer glow) */
-  --glow-inner: inset 0 0 0 1px rgba(94, 127, 255, 0.22),
-    inset 0 1px 22px rgba(94, 127, 255, 0.12);
+  /* Mark-system strengths. Split light/dark because a 12% tint that reads as
+     a gentle wash on white disappears entirely on near-black. */
+  --mark-wash: 12%;
+  --mark-wash-hover: 20%;
+  --mark-rule: 45%;
+
+  /* The page's ground carries the faintest cool cast, which is the one thing
+     the app's own surface calibration transfers to the web: a dead neutral
+     grey reads as dirty, a trace of chroma reads as a colour. */
+  --bg: #fbfcfd;
+  --bg-soft: #f4f6f9;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e0e0d;
-    --bg-glass: rgba(30, 30, 28, 0.65);
-    --bg-glass-hover: rgba(40, 40, 38, 0.75);
-    --border-glass: rgba(255, 255, 255, 0.08);
-    --border-glass-grad: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0.09) 22%,
-      rgba(255, 255, 255, 0.02) 50%,
-      rgba(255, 255, 255, 0) 82%,
-      rgba(255, 255, 255, 0.12) 100%
-    );
-    --shadow-glass: 0 2px 16px rgba(0, 0, 0, 0.2),
-      0 0 1px rgba(255, 255, 255, 0.05);
-    --shadow-glass-hover: 0 4px 24px rgba(0, 0, 0, 0.3),
-      0 0 1px rgba(255, 255, 255, 0.08);
-    --text: #ededec;
-    --text-secondary: #a8a8a4;
-    --text-tertiary: #6b6b67;
-    --text-body: #d4d4d0;
-    --border: rgba(255, 255, 255, 0.08);
+    /* Lifted for AA on the dark ground — the same move the kit makes with its
+       own secondary wheel. The hue angles are unchanged, so the palette stays
+       recognisably the app's. */
+    --accent: #4f9bea;
 
-    --accent:           #5E7FFF;
-    --accent-light:     #78A0FF;
-    --accent-saturated: #3D5BEF;
-    --accent-violet:    #9E7BF5;
-    --accent-pink:      #E8A0E0;
-    --orb-color:        #5E7FFF;
+    --ios-red: #f0716f;
+    --ios-orange: #f0a04a;
+    --ios-yellow: #d9b03a;
+    --ios-green: #56c96f;
+    --ios-mint: #2fc7b6;
+    --ios-teal: #34c3cd;
+    --ios-cyan: #3ebfdd;
+    --ios-blue: #4f9bea;
+    --ios-indigo: #8078ea;
+    --ios-purple: #cf6cdd;
 
-    --glow-inner: inset 0 0 0 1px rgba(120, 160, 255, 0.30),
-      inset 0 1px 26px rgba(120, 160, 255, 0.16);
+    --mark-wash: 20%;
+    --mark-wash-hover: 30%;
+    --mark-rule: 55%;
+
+    /* ★ These two MUST be repeated here, and the reason is a cascade trap that
+       fails silently. This file's `:root` is parsed AFTER tokens.css, and a
+       media query adds no specificity — so a plain `:root { --bg: #fbfcfd }`
+       below the import beats the kit's own
+       `@media (prefers-color-scheme: dark) { :root { --bg: #0e0f14 } }`.
+       The page rendered its LIGHT ground in dark mode with no error anywhere;
+       it was caught by reading the computed background, not by looking.
+       Any page token overridden in the light block needs its dark partner
+       here, every time. */
+    --bg: #0d0e12;
+    --bg-soft: #12131a;
   }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* ── Reset ────────────────────────────────────────────────────────────────
+   Wrapped in @layer base ON PURPOSE. tokens.css pins the order
+   base < stmkit < utilities; an UNLAYERED `*{padding:0}` would beat every
+   layer including the kit's own component defaults and silently strip the
+   intrinsic padding off every Button, Surface and ListRow on the page. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--fg);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+  }
 }
 
+/* `scroll-behavior: smooth` also governs the jump the browser performs on an
+   in-page anchor, which is what we want here — but it must be OFF for anyone
+   who asked for less motion. */
 html {
   scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
-
-body {
-  font-family: var(--font-ui);
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  min-height: 100dvh;
-  isolation: isolate;
-  overflow-x: hidden;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Page-wide palette wash — very subtle, ties every section to the hero. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(62% 48% at 12% 6%,  rgba(94, 127, 255, 0.055), transparent 70%),
-    radial-gradient(55% 45% at 88% 22%, rgba(140, 100, 240, 0.05),  transparent 70%),
-    radial-gradient(60% 50% at 50% 96%, rgba(224, 142, 219, 0.045), transparent 72%);
-}
-@media (prefers-color-scheme: dark) {
-  body::before {
-    background:
-      radial-gradient(62% 48% at 12% 6%,  rgba(94, 127, 255, 0.05),  transparent 70%),
-      radial-gradient(55% 45% at 88% 22%, rgba(140, 100, 240, 0.042), transparent 70%),
-      radial-gradient(60% 50% at 50% 96%, rgba(224, 142, 219, 0.035), transparent 72%);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* ═════════════════════════════════════════════════════════════════════════
+   THE MARK SYSTEM — the editor's highlight layer, as CSS.
+
+   Four marks, and the difference between them is the whole point: the editor
+   asserts things at the strength it actually believes them. Before the app
+   had this taxonomy every attribution rendered with identical authority, and
+   a 0.35 guess that looks exactly like a 0.95 certainty is how a writer
+   learns to distrust the entire layer.
+
+     .mk-certain  ≥ 0.85 — speaker-coloured TEXT. A full assertion.
+     .mk-likely   ≥ 0.58 — ink text, speaker-hued solid underline. Hedged.
+     .mk-unsure   below, or no speaker at all — ink text, NEUTRAL dotted
+                  underline. An open question, and deliberately colourless:
+                  a confident hue on a non-answer is a lie about certainty.
+     .mk-entity   a recognised character/place/faction — a tinted WASH.
+                  This one is not a confidence signal at all. It says "known
+                  thing, and you can click it", which is why it is the only
+                  mark that reacts to the pointer.
+
+   Every mark takes its hue from a local `--mk` so one class can serve ten
+   speakers. `box-decoration-break: clone` keeps the wash intact when a span
+   wraps across a line.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.mk-certain {
+  color: var(--mk, var(--accent));
+  font-weight: var(--weight-medium);
 }
 
-button {
-  font: inherit;
-  border: none;
-  background: none;
-  cursor: pointer;
-  color: inherit;
+.mk-likely {
+  border-bottom: 1.5px solid
+    color-mix(in srgb, var(--mk, var(--accent)) var(--mark-rule), transparent);
+  padding-bottom: 0.04em;
 }
 
-/* ─── Glass surfaces ─── */
-.glass-pill {
-  position: relative;
-  background: var(--bg-glass);
-  border: none;
-  border-radius: var(--pill-radius);
-  box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: box-shadow 0.2s ease, background 0.2s ease;
-}
-.glass-pill:hover {
-  box-shadow: var(--shadow-glass), var(--glow-inner);
+.mk-unsure {
+  border-bottom: 1.5px dotted var(--border-strong);
+  padding-bottom: 0.04em;
 }
 
-.glass-card {
-  position: relative;
-  background: var(--bg-glass);
-  border: none;
-  border-radius: var(--card-radius);
-  box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: box-shadow 0.2s ease, background 0.2s ease;
+.mk-entity {
+  color: var(--mk, var(--accent));
+  font-weight: var(--weight-medium);
+  background: color-mix(in srgb, var(--mk, var(--accent)) var(--mark-wash), transparent);
+  border-radius: 5px;
+  padding: 0.04em 0.28em;
+  margin: 0 -0.04em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background var(--dur-fast) var(--ease-standard);
 }
-.glass-card:hover {
-  box-shadow: var(--shadow-glass), var(--glow-inner);
+.mk-entity:hover {
+  background: color-mix(
+    in srgb,
+    var(--mk, var(--accent)) var(--mark-wash-hover),
+    transparent
+  );
 }
-
-/* ─── Specular ring ─── */
-.glass-pill::before,
-.glass-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: var(--border-glass-grad);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: destination-out;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 0;
+@media (hover: none) {
+  .mk-entity:hover {
+    background: color-mix(in srgb, var(--mk, var(--accent)) var(--mark-wash), transparent);
+  }
 }
 
-/* ─── Selection ─── */
+/* An action beat — who-did-what. The app draws it as a wash plus a rule on
+   the yellow, which reads as "a span, not a word" without competing with the
+   speaker colours. */
+.mk-action {
+  background: color-mix(in srgb, var(--ios-yellow) 14%, transparent);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ios-yellow) 45%, transparent);
+  border-radius: 3px;
+  padding: 0.02em 0.1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* A floating scene label. Sits above its paragraph in the chrome register at
+   micro size — it is the editor talking about the prose, not part of it. */
+.mk-scene {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--mk, var(--accent));
+  margin-block: var(--space-5) var(--space-2);
+}
+.mk-scene:first-child {
+  margin-top: 0;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════
+   MANUSCRIPT — the prose register.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.prose {
+  font-family: var(--font-prose);
+  font-size: clamp(0.95rem, 1.6vw, 1.06rem);
+  line-height: 1.95;
+  color: var(--fg);
+}
+.prose p + p {
+  margin-top: 0.9em;
+}
+
+/* A quieter serif block for supporting copy — the lede under a heading, a
+   caveat, a pull quote. Prose measure, muted ink. */
+.lede {
+  font-family: var(--font-prose);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════
+   PAGE FRAME
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.wrap--narrow {
+  max-width: 760px;
+}
+
+.band {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+/* The alternate ground. --bg-soft is a small value step off --bg by design;
+   it separates two bands without turning the page into stripes. */
+.band--soft {
+  background: var(--bg-soft);
+  border-block: 1px solid var(--border);
+}
+
+/* No eyebrow class here on purpose. The tracked-uppercase kicker above every
+   heading is gone from this page: it labelled sections that their own headings
+   already named, and six of them down a page is a rhythm rather than
+   information. Headings now stand on their own, and the small mono register is
+   reserved for things that are genuinely data — a readout, a file path, a
+   figure. */
+
+/* ── Reveal-on-scroll ─────────────────────────────────────────────────────
+   One class, driven by a single IntersectionObserver in useReveal. Reveals
+   ONCE — a section that re-animates every time it passes the viewport reads
+   as a fidget. --d is the stagger, set inline per item. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--dur-slower) var(--ease-standard) var(--d, 0ms),
+    transform var(--dur-slower) var(--ease-standard) var(--d, 0ms);
+}
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════════════
+   THE APP WINDOW — the frame the hero and the showcases sit inside.
+
+   Flat: a hairline and a faint fill, no glass. The traffic lights and the
+   menu bar are what say "desktop app"; a blurred surface would be saying it
+   twice, and the kit's rule is that a shadow belongs to something floating.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.win {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* The title bar sits just ABOVE the page ground rather than below it. It was
+   --bg-soft, which is the alternate SECTION ground and reads as a heavier grey
+   strip clamped to the top of every frame. A window's chrome should be the
+   lightest thing in the frame, not the darkest. */
+.win__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, var(--fg) 1.5%);
+}
+@media (prefers-color-scheme: dark) {
+  /* On the dark ground the same move is a LIFT, not a tint: mixing toward --fg
+     there would lighten it past the content it frames. */
+  .win__bar {
+    background: color-mix(in srgb, var(--surface) 88%, #ffffff 5%);
+  }
+}
+
+/* ── Screenshots ────────────────────────────────────────────────────────── */
+.shot {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* A shot with chrome already has its bar rounded by the figure's overflow;
+   without chrome the image itself needs the corners. */
+.shot > picture > img {
+  border-radius: 0;
+}
+
+.win__lights {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.win__lights span {
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  opacity: 0.55;
+}
+
+.win__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════
+   ORB
+   ═════════════════════════════════════════════════════════════════════════ */
+
+/* No width here. The component sizes itself inline via its `size` prop, and a
+   width in this rule would be dead code that looks authoritative — the inline
+   style always wins. Overflow stays visible because the lens pushes shapes
+   outward, past the nominal box. */
+.orb {
+  display: block;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+/* ── Grids ─────────────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.grid--4 {
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+}
+
+/* ── Selection & scrollbar ───────────────────────────────────────────────
+   Selection is the accent at low alpha, which is the same wash the entity
+   mark uses — selecting text on this page looks like the editor marking it. */
 ::selection {
-  background: rgba(94, 127, 255, 0.22);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
   color: inherit;
 }
 
-/* ─── Scrollbar ─── */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 2px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.08);
-  border-radius: 3px;
-}
-@media (prefers-color-scheme: dark) {
-  ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-  }
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
 }
 
-/* New text wordmark is white-filled — invert in light mode so it reads dark,
-   leave white in dark mode. */
-.logo-nav-bar{
-  height: 13px;
+/* The wordmark ships white-filled, so it needs inverting on a light page. */
+.wordmark {
   display: block;
+  height: 15px;
+  width: auto;
   filter: invert(1);
 }
-
 @media (prefers-color-scheme: dark) {
-  .logo-nav-bar{
+  .wordmark {
     filter: none;
   }
-}
-
-/* ─── Section rhythm — tonal differentiation ─── */
-.section-tone-soft {
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(94, 127, 255, 0.022) 30%,
-    rgba(140, 100, 240, 0.03) 70%,
-    transparent 100%
-  );
-}
-
-.section-tone-deep {
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.025) 40%,
-    rgba(0, 0, 0, 0.025) 60%,
-    transparent 100%
-  );
-}
-
-@media (prefers-color-scheme: dark) {
-  .section-tone-soft {
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      rgba(94, 127, 255, 0.05) 30%,
-      rgba(140, 100, 240, 0.06) 70%,
-      transparent 100%
-    );
-  }
-  .section-tone-deep {
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.025) 40%,
-      rgba(255, 255, 255, 0.025) 60%,
-      transparent 100%
-    );
-  }
-}
-
-/* ─── Section dividers — quiet connective tissue ─── */
-.section-divider {
-  display: block;
-  width: 1px;
-  height: 4rem;
-  margin: 0 auto;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    var(--border) 50%,
-    transparent 100%
-  );
-  opacity: 0.7;
-}
-
-.section-divider-thick {
-  display: block;
-  width: 100%;
-  max-width: 240px;
-  height: 1px;
-  margin: 4rem auto;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--border) 50%,
-    transparent 100%
-  );
-}
-
-/* ─── Subtle bottom-fade on top of tonal sections ─── */
-.section-edge-fade::before,
-.section-edge-fade::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0;
-  height: 4rem;
-  pointer-events: none;
-  z-index: 0;
-}
-.section-edge-fade::before {
-  top: 0;
-  background: linear-gradient(180deg, var(--bg) 0%, transparent 100%);
-}
-.section-edge-fade::after {
-  bottom: 0;
-  background: linear-gradient(0deg, var(--bg) 0%, transparent 100%);
 }
