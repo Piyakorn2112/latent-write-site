@@ -12,11 +12,32 @@ import { useReveal, stagger } from "../lib/useReveal";
    typography rather than asserted in a sentence.
    ───────────────────────────────────────────────────────────────────────── */
 
-const SCENARIOS = [
-  "By chapter forty, you can’t remember which minor character you named in chapter nine.",
-  "The image you planted as foreshadowing in chapter twelve is supposed to pay off in chapter eighty-nine. You hope you’ll remember.",
-  "Your timeline assumes the war started in autumn. Three chapters in book two assume it started in spring.",
-  "A scene from chapter six contradicts a scene from chapter ninety-three. Neither of you knew until a beta reader pointed it out.",
+/* ★ The tag is the SPAN, not an ordinal.
+   These were numbered 01 to 04, which is furniture: the numbers said nothing
+   except that there were four of them. Every scenario already names the two
+   points it stretches between, and the distance between those points is the
+   entire problem this product exists for. So the tag prints the span the writer
+   would have to hold in their head. Same class, same mono register, same
+   ordered-list semantics (a screen reader takes list position from the element,
+   not from the printed text, so nothing regresses). */
+const SCENARIOS: { ref: string; text: string }[] = [
+  {
+    ref: "09 → 40",
+    text: "By chapter forty, you can’t remember which minor character you named in chapter nine.",
+  },
+  {
+    ref: "12 → 89",
+    text: "The image you planted as foreshadowing in chapter twelve is supposed to pay off in chapter eighty-nine. You hope you’ll remember.",
+  },
+  {
+    // This one spans books rather than chapters, so it says so.
+    ref: "BK. 1 → 2",
+    text: "Your timeline assumes the war started in autumn. Three chapters in book two assume it started in spring.",
+  },
+  {
+    ref: "06 → 93",
+    text: "A scene from chapter six contradicts a scene from chapter ninety-three. Neither of you knew until a beta reader pointed it out.",
+  },
 ];
 
 export function ProblemBand() {
@@ -48,13 +69,13 @@ export function ProblemBand() {
         <ol className="scenarios" style={{ marginTop: "clamp(3rem, 5vw, 4.5rem)" }}>
           {SCENARIOS.map((s, i) => (
             <li
-              key={s}
+              key={s.ref}
               className="reveal scenario"
               data-shown={shown}
               style={stagger(i + 2)}
             >
-              <span className="scenario__n">{String(i + 1).padStart(2, "0")}</span>
-              <p className="scenario__body">{s}</p>
+              <span className="scenario__n">{s.ref}</span>
+              <p className="scenario__body">{s.text}</p>
             </li>
           ))}
         </ol>
@@ -97,6 +118,7 @@ export function ProblemBand() {
           letter-spacing: var(--tracking-wide);
           color: var(--label);
           margin-bottom: var(--space-3);
+          white-space: nowrap;
         }
         .scenario__body {
           font-family: var(--font-prose);

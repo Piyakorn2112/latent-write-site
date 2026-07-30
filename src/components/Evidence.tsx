@@ -1,4 +1,4 @@
-import { Surface, Text, StatCard, Badge, Divider } from "@stephantechlab/ui";
+import { Surface, Text, StatCard, Divider } from "@stephantechlab/ui";
 import { Check, Lock, WifiOff, KeyRound, HardDrive } from "lucide-react";
 import { useReveal, stagger } from "../lib/useReveal";
 
@@ -34,8 +34,12 @@ const FIGURES = [
   {
     label: "Dialogue it will not claim",
     value: "53%",
+    /* Deliberately NOT "over half of all dialogue is something it will not
+       claim to have placed" — that is IntelligenceBand's line, a few sections
+       up, almost word for word. Same number, different sentence: this one says
+       what the reader gets from it rather than restating the finding. */
     caption:
-      "Over half of all attributions are marked unsure rather than asserted. Measured across ten chapters.",
+      "Marked unsure rather than asserted, so a guess never wears the same authority as a certainty. Across ten chapters.",
   },
 ];
 
@@ -205,12 +209,13 @@ export function PricingBand() {
             data-shown={shown}
             style={stagger(6, 80)}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
-              <Text role="label" tone="accent" as="h3">
-                Pro
-              </Text>
-              <Badge tone="neutral">one-time unlock</Badge>
-            </div>
+            {/* The badge said "one-time unlock" directly beside a title
+                reading "Buy once" and a subtitle reading "keep it forever".
+                Three statements of the same fact in four lines is not
+                reinforcement, and the badge was the weakest of the three. */}
+            <Text role="label" tone="accent" as="h3">
+              Pro
+            </Text>
             <Text role="title" as="div" style={{ marginTop: "var(--space-2)" }}>
               Buy once
             </Text>
@@ -221,7 +226,13 @@ export function PricingBand() {
             <ul className="plan">
               {PRO.map((f) => (
                 <li key={f}>
-                  <Lock size={13} style={{ color: "var(--ios-purple)", flexShrink: 0, marginTop: "0.28em" }} />
+                  {/* Ink, not purple. --ios-purple is already spoken for on
+                      this page: Architecture uses it as the JSON "bool" type
+                      colour and for the tools/ branch. Locked is a STATUS, not
+                      a claim, and a status wearing a hue that means something
+                      else three sections up is a collision landing at the exact
+                      moment a reader is comparing plans. */}
+                  <Lock size={13} style={{ color: "var(--faint)", flexShrink: 0, marginTop: "0.28em" }} />
                   <Text role="caption" tone="muted" as="span" style={{ fontFamily: "var(--font-prose)", lineHeight: 1.55 }}>
                     {f}
                   </Text>

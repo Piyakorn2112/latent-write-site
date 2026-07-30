@@ -30,8 +30,9 @@ const FEATURES = [
     label: "Highlight layer",
     title: "Two rendering paths, sharing one page.",
     body: "The paragraph under your caret runs a live resolver, updating entity names as you type. Everything else uses the settled analysis snapshot. The page never blinks, the highlight never lags.",
-    readout: "live + snapshot",
-    detail: "Active paragraph live · settled chapters cached",
+    /* a two-tier split, so it is drawn as two tiers */
+    stack: ["live", "cached"],
+    detail: "Active paragraph live, settled chapters cached",
   },
   {
     icon: GaugeIcon,
@@ -48,7 +49,9 @@ const FEATURES = [
     label: "World data",
     title: "Every name, place and faction, surfaced.",
     body: "A full-manuscript scan extracts every title-case entity, scores context, resolves aliases and buckets them into characters, places, factions and other. Manual edits feed the highlighter and timeline directly.",
+    /* a scope claim, so the scope is named rather than asserted */
     readout: "whole-novel scan",
+    list: ["characters", "places", "factions", "other"],
     detail: "Heuristic, with an optional semantic assist in Electron",
   },
   {
@@ -56,7 +59,10 @@ const FEATURES = [
     label: "Story graph",
     title: "Every chapter, placed and classified.",
     body: "Every chapter placed on the book’s tension line and classified by the job it does: climax, pivot, buildup, resolution, expository, breather or standard, with the beats found inside each one floating above it. A static base layer plus a dynamic detail layer cached by visible chapter window keeps it smooth at full-length-novel scale.",
+    /* the seven roles are real and defined in StoryGraphBand; naming them
+       here is a callback for a reader who has been paying attention */
     readout: "7 chapter roles",
+    list: ["climax", "pivot", "buildup", "resolution", "expository", "breather", "standard"],
     detail: "Static + dynamic layers, cached by viewport",
   },
   {
@@ -64,15 +70,18 @@ const FEATURES = [
     label: "Adaptive annotation",
     title: "Correct it once. It remembers next time.",
     body: "When you fix a speaker attribution, the system logs the prediction trace, builds a bias model and feeds it back into future inference. Your feedback becomes training data for your specific manuscript.",
-    readout: "1 correction",
-    detail: "→ a persistent, per-novel bias",
+    /* a transformation, so the arrow belongs IN the readout */
+    from: "1 correction",
+    to: "a persistent, per-novel bias",
+    detail: "Logged as a prediction trace, fed back into future inference",
   },
   {
     icon: FileOutput,
     label: "Export & review",
     title: "Print-ready PDF. Remote prose review.",
     body: "Export chapters or the full novel with print-tuned typography. Renderer review runs against a remote evaluation model and surfaces flags directly in the analysis panel.",
-    readout: "PDF + review",
+    /* two parallel outputs, not a sequence */
+    pair: ["PDF export", "prose review"],
     detail: "Electron save dialog, or browser print",
   },
 ];
@@ -128,9 +137,38 @@ export function CapabilitiesBand() {
                       className="cap__orb"
                     />
                   )}
-                  <Text role="mono" as="div" className="cap__value">
-                    {f.readout}
-                  </Text>
+                  {f.readout && (
+                    <Text role="mono" as="div" className="cap__value">
+                      {f.readout}
+                    </Text>
+                  )}
+                  {f.stack && (
+                    <div className="cap__stack">
+                      <span className="cap__value">{f.stack[0]}</span>
+                      <span className="cap__value cap__value--dim">{f.stack[1]}</span>
+                    </div>
+                  )}
+                  {f.from && (
+                    <div className="cap__from">
+                      <span className="cap__value">{f.from}</span>
+                      <span className="cap__arrow" aria-hidden>→</span>
+                      <Text role="caption" tone="muted" as="span">{f.to}</Text>
+                    </div>
+                  )}
+                  {f.pair && (
+                    <div className="cap__pair">
+                      {f.pair.map((p) => (
+                        <span key={p} className="cap__value cap__value--sm">{p}</span>
+                      ))}
+                    </div>
+                  )}
+                  {f.list && (
+                    <div className="cap__list">
+                      {f.list.map((l) => (
+                        <span key={l}>{l}</span>
+                      ))}
+                    </div>
+                  )}
                   <Divider style={{ margin: "var(--space-3) 0" }} />
                   <Text role="caption" tone="faint" as="p">
                     {f.detail}
@@ -173,10 +211,36 @@ export function CapabilitiesBand() {
            boxed metric cards down a page reads as six identical adverts. */
         .cap__readout { border-left: 1px solid var(--border); padding-left: var(--space-5); }
         .cap__orb { margin-bottom: var(--space-3); }
+        /* ★ Six rows, six readout SHAPES.
+           The shell above (number, icon, label, title, body) is identical on
+           every row on purpose: that repetition is the ledger rhythm. What was
+           wrong was the readout, where all six were the same mono-line-plus-
+           caption unit with only the words swapped, which is one skeleton
+           repeated six times. Each row's data genuinely has a different shape,
+           so the composition follows it: a two-tier split stacks, a
+           transformation carries its arrow, parallel outputs sit side by side,
+           an enumerable set enumerates, and one row shows a live orb. */
         .cap__value {
           font-size: var(--text-xl);
           letter-spacing: -0.02em;
           color: var(--fg);
+          font-family: var(--font-mono);
+        }
+        .cap__value--dim { color: var(--faint); }
+        .cap__value--sm { font-size: var(--text-lg); }
+
+        .cap__stack { display: flex; flex-direction: column; line-height: 1.2; }
+        .cap__from { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); }
+        .cap__arrow { color: var(--accent); }
+        .cap__pair { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+        .cap__list {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 4px 10px;
+          margin-top: var(--space-2);
+          font-family: var(--font-mono);
+          font-size: var(--text-2xs);
+          color: var(--label);
         }
       `}</style>
     </section>

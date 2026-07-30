@@ -241,9 +241,7 @@ export function ArchitectureBand() {
                 data-shown={shown}
                 style={stagger(i + 3, 90)}
               >
-                <span className="principle__icon">
-                  <p.icon size={17} />
-                </span>
+                <p.icon size={17} className="principle__icon" />
                 <div>
                   <Text role="subheading" as="h3" style={{ marginBottom: "var(--space-2)" }}>
                     {p.title}
@@ -306,28 +304,16 @@ export function ArchitectureBand() {
             <Text role="caption" tone="faint" as="p">
               The same tool can surface anywhere:
             </Text>
-            {SURFACES.map((s, i) => (
-              <Surface
-                key={s.label}
-                material="none"
-                border
-                radius="md"
-                padding={3}
-                className="reveal surface-row"
-                data-shown={shown}
-                style={stagger(i + 8, 60)}
-              >
-                <span className="surface-row__icon">
-                  <s.icon size={14} />
-                </span>
-                <Text role="caption" as="span" style={{ fontWeight: 500 }}>
+            {/* Five bordered rows, each with its own icon chip, for what is a
+                list of five words. Flat pills say the same thing in one line and
+                stop the surfaces competing with the tree for the section. */}
+            <div className="surfaces reveal" data-shown={shown} style={stagger(8, 60)}>
+              {SURFACES.map((s) => (
+                <span key={s.label} className="surfaces__pill" title={s.detail}>
                   {s.label}
-                </Text>
-                <Text role="caption" tone="faint" as="span" style={{ marginLeft: "auto", textAlign: "right" }}>
-                  {s.detail}
-                </Text>
-              </Surface>
-            ))}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -345,9 +331,7 @@ export function ArchitectureBand() {
               style={stagger(i + 13, 90)}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", marginBottom: "var(--space-4)" }}>
-                <span className="principle__icon principle__icon--tool">
-                  <m.icon size={16} />
-                </span>
+                <m.icon size={16} className="principle__icon principle__icon--tool" />
                 <div>
                   <Text role="mono" tone="faint" as="div" style={{ fontSize: "var(--text-2xs)" }}>
                     {m.tag}
@@ -384,12 +368,20 @@ export function ArchitectureBand() {
           border-radius: var(--radius-sm);
           min-width: 0;
         }
-        /* The tinted rows are inset from the card's padding so the highlight
-           reads as a marked BRANCH rather than a full-bleed stripe welded to
-           the card edge. The negative margin + matching padding keeps the text
-           on the same optical line as the untinted rows above it. */
+        /* ★ The tools/ branch is marked with the page's OWN entity wash, not a
+           bespoke tint. .mk-entity is already defined in index.css, already
+           carries the meaning "a known thing you can act on", and is already
+           what the prose earlier on the page uses. This rule had hand-rolled a
+           colour-mix that was functionally identical to it, which is one more
+           invented mechanic to keep in sync for no gain. Same value, one owner.
+
+           Inset from the card's padding so the highlight reads as a marked
+           BRANCH rather than a stripe welded to the card edge; the negative
+           margin and matching padding keep the text on the same optical line as
+           the untinted rows above. */
         .tree__row--tool {
-          background: color-mix(in srgb, var(--ios-purple) 8%, transparent);
+          --mk: var(--ios-purple);
+          background: color-mix(in srgb, var(--mk) var(--mark-wash), transparent);
           margin-right: var(--space-2);
           padding-inline: var(--space-2);
         }
@@ -411,23 +403,23 @@ export function ArchitectureBand() {
           gap: clamp(1.5rem, 3vw, 2rem);
         }
         .principle { display: flex; gap: var(--space-4); align-items: flex-start; }
+/* ★ BARE icons, no tinted square behind them.
+           This section used to put every icon in a 38px or 28px rounded square
+           with a colour-mix fill, ten of them across three different row types.
+           It was the only place on the page doing it: Shape, Capabilities,
+           Renderer, Pricing and the kit's own StatCard all render a small lucide
+           glyph inline with no container. So the chips were not a style choice,
+           they were a local regression against the page's own grammar, and they
+           are the exact icon-in-a-tinted-square shape the house taste rejects on
+           sight. */
         .principle__icon {
           flex-shrink: 0;
-          width: 38px; height: 38px;
-          display: grid; place-items: center;
-          border-radius: var(--radius-md);
-          border: 1px solid var(--border);
+          margin-top: 3px;
           color: var(--accent);
-          background: color-mix(in srgb, var(--accent) 6%, transparent);
         }
-        /* Anything belonging to the tools/ branch wears purple — the icon AND
-           its container. Setting only the colour left a blue-tinted chip behind
-           a purple glyph, because the tint reads --accent.
-           (No backticks in here: this block is a template literal.) */
-        .principle__icon--tool {
-          color: var(--ios-purple);
-          background: color-mix(in srgb, var(--ios-purple) 8%, transparent);
-        }
+        /* Anything on the tools/ branch is purple. With the container gone this
+           is now just the glyph colour, which is all it ever needed to be. */
+        .principle__icon--tool { color: var(--ios-purple); }
 
         .body-prose {
           font-family: var(--font-prose);
@@ -453,19 +445,15 @@ export function ArchitectureBand() {
           overflow-x: auto;
         }
 
-        .arch__surfaces { display: flex; flex-direction: column; gap: var(--space-2); }
-        .surface-row {
-          display: flex;
-          align-items: center;
-          gap: var(--space-3);
-        }
-        .surface-row__icon {
-          flex-shrink: 0;
-          width: 28px; height: 28px;
-          display: grid; place-items: center;
-          border-radius: var(--radius-sm);
-          color: var(--accent);
-          background: color-mix(in srgb, var(--accent) 9%, transparent);
+        .arch__surfaces { display: flex; flex-direction: column; gap: var(--space-4); }
+        .surfaces { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+        .surfaces__pill {
+          font-family: var(--font-mono);
+          font-size: var(--text-2xs);
+          padding: 4px 10px;
+          border-radius: var(--radius-pill);
+          color: var(--muted);
+          border: 1px solid var(--border);
         }
       `}</style>
     </section>
