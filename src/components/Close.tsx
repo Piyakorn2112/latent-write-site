@@ -21,20 +21,30 @@ export function CloseBand() {
     <section className="band" ref={ref} style={{ textAlign: "center" }}>
       <div className="wrap wrap--narrow">
         <div className="reveal" data-shown={shown} style={{ display: "grid", placeItems: "center" }}>
-          {/* Two authored captures, not one filtered: the icon is drawn per
+          {/* ── the filter lives on the WRAPPER, with room to render into ──
+              Safari clips a drop-shadow at the filtered element's own box far
+              more eagerly than Chrome, so a shadow thrown 10px down and blurred
+              22px off a tight img box loses its bottom edge and reads as a hard
+              cut. Padding the size of the shadow's reach gives the filter
+              somewhere to draw, and an equal negative margin takes that padding
+              back out of the layout so nothing below it moves.
+
+              Two authored captures, not one filtered: the icon is drawn per
               scheme. <picture> means only the matching one is ever fetched. */}
-          <picture>
-            <source srcSet="/app-icon-dark.png" media="(prefers-color-scheme: dark)" />
-            <img
-              src="/app-icon-light.png"
-              alt="The Latent Write app icon"
-              width={1024}
-              height={1024}
-              loading="lazy"
-              decoding="async"
-              className="close__icon"
-            />
-          </picture>
+          <span className="close__iconWrap">
+            <picture>
+              <source srcSet="/app-icon-dark.png" media="(prefers-color-scheme: dark)" />
+              <img
+                src="/app-icon-light.png"
+                alt="The Latent Write app icon"
+                width={1024}
+                height={1024}
+                loading="lazy"
+                decoding="async"
+                className="close__icon"
+              />
+            </picture>
+          </span>
         </div>
 
         <Text
@@ -87,30 +97,42 @@ export function CloseBand() {
       </div>
 
       <style>{`
+        /* ── Safari-safe drop-shadow ──
+           SHADOW_REACH below is the largest extent of the shadow: 10px offset +
+           22px blur = 32px down, 22px to the sides and up. The wrapper is padded
+           by that and pulls it straight back with a matching negative margin, so
+           the filter always has box to render into and the layout is unchanged.
+           Chrome tolerates a tight box here; Safari does not, and it fails as a
+           clipped hard edge rather than as a missing shadow. */
+        .close__iconWrap {
+          display: inline-block;
+          padding: 22px 22px 34px;
+          margin: -22px -22px -34px;
+          /* The filter is HERE, not on the img, so the padded box is what gets
+             filtered. */
+          filter:
+            drop-shadow(0 1px 1px rgba(10, 10, 15, 0.05))
+            drop-shadow(0 10px 22px rgba(10, 10, 15, 0.13));
+        }
+        @media (prefers-color-scheme: dark) {
+          /* The same alpha vanishes on the dark ground; lift it and keep the
+             throw short so it reads as contact rather than as a glow. */
+          .close__iconWrap {
+            filter:
+              drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4))
+              drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
+          }
+        }
+
         /* The icon is a 1024px master; this is the Dock-ish size it is drawn
-           for. No border or radius — the artwork brings its own silhouette. */
+           for. No border or radius, and no filter of its own: the artwork brings
+           its own silhouette and the wrapper carries the shadow. */
         .close__icon {
           display: block;
           width: clamp(96px, 11vw, 132px);
           height: auto;
-          /* A very soft, mostly-downward shadow — the icon should sit ON the
-             page, not float above it. drop-shadow rather than box-shadow so it
-             follows the artwork's own silhouette instead of squaring off around
-             a transparent PNG. The blur radius here is a sigma, so it is about
-             half what the equivalent box-shadow number would be. */
-          filter:
-            drop-shadow(0 1px 1px rgba(10, 10, 15, 0.05))
-            drop-shadow(0 8px 18px rgba(10, 10, 15, 0.10));
         }
-        @media (prefers-color-scheme: dark) {
-          /* On the dark ground the same alpha disappears; lift it and keep the
-             throw short so it reads as contact rather than as a glow. */
-          .close__icon {
-            filter:
-              drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4))
-              drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
-          }
-        }
+
         .close__cta {
           display: flex;
           flex-wrap: wrap;

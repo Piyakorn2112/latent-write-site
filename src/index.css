@@ -309,6 +309,28 @@ html {
    reserved for things that are genuinely data — a readout, a file path, a
    figure. */
 
+/* ── Section headings speak in the hero's voice ──────────────────────────
+   Every section header is the manuscript register at weight, matching the hero
+   hook, rather than the kit's Inter heading. Two display voices on one page is
+   one too many, and the serif is the one that belongs to the product: it is
+   what the editor sets prose in.
+
+   Unlayered on purpose. The kit authors its component defaults inside
+   `@layer stmkit`, and tokens.css pins the order base < stmkit < utilities, so
+   an unlayered rule here wins cleanly with no !important.
+
+   The label role is excluded, and that exclusion is load-bearing rather than
+   fussy: the "Built with" credit is an h2 for document structure but a 12px
+   micro-label visually, and a blanket rule on every h2 set it in bold serif at
+   12px, which reads as a mistake. Structural level and typographic role are
+   different things, so match on the role. */
+main h2:not(.stmkit-text--label) {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.14;
+}
+
 /* ── Reveal-on-scroll ─────────────────────────────────────────────────────
    One class, driven by a single IntersectionObserver in useReveal. Reveals
    ONCE — a section that re-animates every time it passes the viewport reads

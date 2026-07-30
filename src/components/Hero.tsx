@@ -189,7 +189,23 @@ export function Hero() {
              round a corner that is not on screen. */
           border-radius: var(--radius-lg) var(--radius-lg) 0 0;
           border-bottom: 0;
+          /* An EXPLICIT hairline, not the kit's --border token.
+             The token is scheme-relative: rgba(10,10,15,0.06) on light and
+             rgba(255,255,255,0.06) on dark, so one rule produces a dark line
+             around a pale screenshot in one scheme and a bright lift in the
+             other. Removing it entirely left the shot's edge undefined against
+             the page. So the value is stated here instead, slightly darker than
+             the token and matched in weight across both schemes, which is what
+             gives the window a definite edge without outlining it. */
+          border-color: rgba(10, 15, 25, 0.12);
         }
+        @media (prefers-color-scheme: dark) {
+          /* Same apparent weight on the dark ground. A dark line would vanish
+             into the page and a bright one would read as a glow, so this is a
+             light hairline held to a similar contrast step. */
+          .hero-shot { border-color: rgba(255, 255, 255, 0.1); }
+        }
+
         /* A menu bar is a pointer-and-keyboard pattern; below this width the
            kit's Nav is the navigation and the bar would be pure decoration. */
         @media (max-width: 860px) {

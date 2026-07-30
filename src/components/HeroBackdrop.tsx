@@ -2,30 +2,30 @@ import { OrbWorld, PETAL_COUNT } from "../lib/orbPhysics";
 import { screenRadiusFor } from "../lib/orbLens";
 
 /* ─────────────────────────────────────────────────────────────────────────
-   HeroBackdrop — the logo at architectural scale.
+   HeroBackdrop — the logo at architectural scale, turning.
 
    Not a wash and not a gradient: these are the ORB'S OWN SIX SHAPES, drawn
-   flat, blown up until they are bigger than the viewport, and cropped by the
-   hero. Same engine, same resting pose, same six fixed colours, same lens.
-   The mark is the art.
+   flat, blown up past the viewport, and cropped by the hero. Same engine, same
+   resting pose, same six fixed colours, same lens. The mark is the art.
 
-   ── the composition ────────────────────────────────────────────────────
-   The orb is a ring with an EMPTY CENTRE — that is the shape of the object,
-   and it is why this works as a backdrop at all. Scaled up so the ring sits
-   outside the text column, the hole lands exactly where the headline and the
-   buttons go. The type is not sitting on top of the artwork fighting it for
-   contrast; it is sitting in the hole the artwork has always had.
+   ── static geometry, one composited rotation ────────────────────────────
+   The shapes are computed ONCE at module load from the real physics and never
+   recomputed. The only motion is a slow CSS rotation of the whole group.
+
+   That combination is the cheap one, and the difference is not small. Running
+   the live engine here meant rebuilding six path strings and re-rasterising a
+   viewport-sized SVG on every drawn frame; a `transform: rotate` on a static
+   group is handled by the compositor with no repaint at all. At this size that
+   is the whole cost of the section. The turn is also the right MOTION for a
+   backdrop: the physics wobble is a foreground gesture, and behind a headline
+   it reads as fidgeting.
+
+   Reduced motion stops the rotation and leaves the pose.
 
    ── flat, deliberately ─────────────────────────────────────────────────
-   No blur, no gradient, no mask. The app's own language for this object is
-   sharp overlapping sheets, so the backdrop is sharp overlapping sheets. It
-   also means the whole thing is six filled paths that paint once and cost
-   nothing on scroll, rather than a full-viewport raster the compositor has to
-   re-blur — which is the thing WebKit charges for every frame.
-
-   Positions come from running the real physics once at module load, so the
-   backdrop stays derived. Hand-copied coordinates would drift the first time
-   the orb is retuned.
+   No blur, no gradient and no mask. The app's language for this object is
+   sharp overlapping sheets, so the sheets stay sharp and flat, and the only
+   thing deciding how present they are is one opacity.
    ───────────────────────────────────────────────────────────────────────── */
 
 /** The orb's fixed palette, in the orb's order — logo colours, not tokens. */
@@ -99,55 +99,53 @@ export function HeroBackdrop() {
           display: grid;
           place-items: center;
           overflow: hidden;
+          opacity: 0.3;
+
+          /* No mask. The centre used to be cleared out to 34% so nothing sat
+             under the copy, and the result was a backdrop you had to go looking
+             for — a graphic hedged until it stopped being one. The shapes are
+             allowed to run under the text now.
+
+             That is safe here for a measurable reason rather than a hopeful one:
+             at 0.3 of a saturated hue on a near-white page the ground shifts by a
+             few percent of luminance, and near-black text on that still clears AA
+             many times over. What the overlap costs is the illusion that the page
+             is flat, which was never worth protecting. */
         }
+
         .hero-bg svg {
-          /* ── placed behind the SCREENSHOT, not behind the type ──
-             The art used to be scaled up until its empty centre could hold the
-             whole copy column, which meant running it near 2900px and cropping
-             everything but four abstract corners. Sitting behind the capture
-             instead, it does not have to clear anything: the window is opaque
-             and covers the middle by itself. So the mark can come back down to
-             a size where it still reads AS the mark, fanning out around and
-             above the window like light coming off it.
-
-             The offset puts the ring's centre on the window rather than on the
-             headline; the shapes then break the frame at its top corners,
-             which is what ties the two together instead of leaving a graphic
-             floating behind a rectangle. */
-          /* Sized against the WINDOW, not the viewport. The capture is 1120px
-             wide; the ring's radius is about 33% of this element's width
-             (RING_R 0.556 + MAJOR 0.255, over a 2.48-unit viewBox), so the art
-             has to run past ~1700px before any shape clears the window's edge
-             at all. At 118vw it did not, and the whole thing disappeared behind
-             the frame with one green sliver showing.
-
-             At this width the ring's flanks sit outside the window on both
-             sides and its upper arc breaks just above the title bar, which is
-             what makes the mark and the product read as one object instead of a
-             graphic parked behind a rectangle. */
-          width: min(230vh, 172vw);
+          width: min(210vh, 160vw);
           height: auto;
-          transform: translateY(22%);
-          opacity: 0.1;
+          /* One slow turn. Long enough that it is never the thing you notice,
+             short enough that the page is not quite still. Composited: no
+             repaint, no layout, no path rebuilding. */
+          animation: hero-bg-turn 180s linear infinite;
+          transform-origin: 50% 50%;
+          will-change: transform;
         }
+        @keyframes hero-bg-turn {
+          to { transform: rotate(360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-bg svg { animation: none; }
+        }
+
         @media (prefers-color-scheme: dark) {
-          /* Only a touch above the light value, NOT the usual big lift. A
-             saturated hue on near-black gains contrast fast, and at this size
-             the sheets are most of the screen — at 0.15 they stopped reading as
-             the mark and started reading as coloured blobs behind the type. */
-          .hero-bg svg { opacity: 0.16; }
+          /* Saturated hues gain contrast fast on near-black, so this is a real
+             lift rather than a matched value: the same alpha that reads as a
+             confident sheet on white barely registers on the dark ground. */
+          .hero-bg { opacity: 0.4; }
         }
-        /* On a phone the ring cannot be both outside the text and on screen —
-           the column is nearly the full width. Push it further out and drop it
-           back so it reads as a corner detail instead of a halo behind type. */
-        /* On a phone the window is nearly the full width, so the art sits
-           mostly behind it. Widen and drop it so the parts that DO show are the
-           shapes breaking past the frame rather than a band above it. */
+
+        /* On a phone the copy column is nearly the full width, so the shapes
+           sit under most of the text rather than around it. The ink comes down to
+           match, and the ring widens so its flanks stay on screen. */
         @media (max-width: 720px) {
-          .hero-bg svg {
-            width: 260vw;
-            transform: translateY(26%);
-          }
+          .hero-bg { opacity: 0.22; }
+          .hero-bg svg { width: 235vw; }
+        }
+        @media (prefers-color-scheme: dark) and (max-width: 720px) {
+          .hero-bg { opacity: 0.34; }
         }
       `}</style>
     </div>
