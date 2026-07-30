@@ -29,6 +29,14 @@ export interface ShotProps {
   style?: React.CSSProperties;
 }
 
+/* ★ The rest props are forwarded, and that is load-bearing rather than tidy.
+   Callers pass `data-shown` alongside `className="reveal"` to drive the
+   scroll-reveal, and an earlier version of this component accepted only
+   `className` and `style`. React silently drops unknown props, so `data-shown`
+   never reached the DOM, `.reveal` never flipped, and both in-page screenshots
+   sat at opacity 0 — present in the markup, correct in every automated check,
+   and invisible on the page. Nothing errors when a component quietly eats an
+   attribute; keep the spread. */
 export function Shot({
   src,
   alt,
@@ -37,9 +45,10 @@ export function Shot({
   priority = false,
   className,
   style,
-}: ShotProps) {
+  ...rest
+}: ShotProps & React.HTMLAttributes<HTMLElement>) {
   return (
-    <figure className={className ? `shot ${className}` : "shot"} style={style}>
+    <figure className={className ? `shot ${className}` : "shot"} style={style} {...rest}>
       {chrome && (
         <div className="win__bar">
           <div className="win__lights" aria-hidden>

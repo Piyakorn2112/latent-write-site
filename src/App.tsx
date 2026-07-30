@@ -1,11 +1,11 @@
 import { TooltipProvider } from "@stephantechlab/ui";
 import { SiteNav, SiteFooter } from "./components/Chrome";
 import { Hero } from "./components/Hero";
-import { ProblemBand, ShapeBand, ThesisBand } from "./components/Narrative";
+import { ProblemBand, ShapeBand } from "./components/Narrative";
 import { IntelligenceBand, PanelBand, StoryGraphBand } from "./components/Intelligence";
 import { ArchitectureBand } from "./components/Architecture";
 import { CapabilitiesBand, RendererBand } from "./components/Capabilities";
-import { EvidenceBand, PricingBand, TechBand } from "./components/Evidence";
+import { EvidenceBand, PricingBand } from "./components/Evidence";
 import { CloseBand, EdgesBand } from "./components/Close";
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -14,7 +14,6 @@ import { CloseBand, EdgesBand } from "./components/Close";
      Hero          the product, working, with the pitch as its manuscript
      Problem       four unmarked scenarios — the only bare prose on the page
      Shape         surface · memory · pipeline
-     Thesis        eight subsystems, one folder
      Intelligence  the marks, including the uncertainty
      Panel         the live widgets
      Story graph   the whole novel on one tension curve
@@ -23,7 +22,6 @@ import { CloseBand, EdgesBand } from "./components/Close";
      Renderer      the pipeline that lives inside
      Evidence      the figures
      Pricing       free, and Pro
-     Tech          the quiet credit
      Close         the orb, thinking
      Edges         what it doesn't do
 
@@ -41,7 +39,6 @@ export default function App() {
         <Hero />
         <ProblemBand />
         <ShapeBand />
-        <ThesisBand />
         <IntelligenceBand />
         <PanelBand />
         <StoryGraphBand />
@@ -50,7 +47,6 @@ export default function App() {
         <RendererBand />
         <EvidenceBand />
         <PricingBand />
-        <TechBand />
         <CloseBand />
         <EdgesBand />
       </main>

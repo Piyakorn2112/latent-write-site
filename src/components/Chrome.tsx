@@ -37,8 +37,11 @@ const RENDERER_MANUAL = "https://rendererframework.com";
  *  sake, and it also competes with whatever the reader came to read. */
 function Wordmark({ occasional = false }: { occasional?: boolean }) {
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-      <Orb size={26} energy={0.42} occasional={occasional} />
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 9 }}>
+      {/* The mark leads and the wordmark supports it. They were near enough the
+          same visual weight, which reads as two logos rather than one lockup —
+          and the mark is the thing that is actually alive. */}
+      <Orb size={34} energy={0.42} occasional={occasional} />
       <img className="wordmark" src="/assets/latent-write-textlogo.svg" alt="Latent Write" />
     </span>
   );

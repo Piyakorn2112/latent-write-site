@@ -178,9 +178,50 @@ export function ShapeBand() {
             </Surface>
           ))}
         </div>
+
+        {/* The thesis, as the CONCLUSION of the three blocks rather than a band
+            of its own. One sentence and a list does not fill a screen, and a
+            near-empty band between two full ones reads as a pause with nothing
+            in it. */}
+        <div
+          id="thesis"
+          className="reveal shape-thesis"
+          data-shown={shown}
+          style={stagger(3, 90)}
+        >
+          <p className="shape-thesis__line">
+            Eight subsystems share one state root, and everything they read and
+            write is just files in your directory. Nothing about your novel
+            lives somewhere you can’t open.
+          </p>
+          <p className="shape-thesis__list">
+            Editor · Analysis · World Data · Story Graph · Adaptive · Renderer ·
+            Glass · Shell
+          </p>
+        </div>
       </div>
 
       <style>{`
+        .shape-thesis {
+          margin-top: clamp(2.5rem, 5vw, 4rem);
+          padding-left: clamp(1.25rem, 3vw, 2rem);
+          border-left: 2px solid var(--accent);
+          max-width: 62ch;
+        }
+        .shape-thesis__line {
+          font-family: var(--font-prose);
+          font-size: clamp(1.05rem, 2vw, 1.35rem);
+          line-height: 1.6;
+          letter-spacing: -0.01em;
+          color: var(--fg);
+        }
+        .shape-thesis__list {
+          margin-top: var(--space-5);
+          font-family: var(--font-mono);
+          font-size: var(--text-2xs);
+          letter-spacing: var(--tracking-wide);
+          color: var(--label);
+        }
         .block__head {
           display: flex;
           align-items: center;
@@ -189,51 +230,6 @@ export function ShapeBand() {
           color: var(--accent);
         }
       `}</style>
-    </section>
-  );
-}
-
-/* ── The thesis ────────────────────────────────────────────────────────── */
-
-export function ThesisBand() {
-  const { ref, shown } = useReveal(0.3);
-  return (
-    <section id="thesis" className="band" ref={ref}>
-      <div className="wrap wrap--narrow">
-        <blockquote
-          className="reveal"
-          data-shown={shown}
-          style={{
-            fontFamily: "var(--font-prose)",
-            fontSize: "clamp(1.15rem, 2.4vw, 1.6rem)",
-            lineHeight: 1.6,
-            letterSpacing: "-0.01em",
-            color: "var(--fg)",
-            borderLeft: "2px solid var(--accent)",
-            paddingLeft: "clamp(1.25rem, 3vw, 2rem)",
-          }}
-        >
-          Eight subsystems share one state root, and everything they read and
-          write is just files in your directory. Nothing about your novel lives
-          somewhere you can’t open.
-        </blockquote>
-        <Text
-          role="label"
-          tone="faint"
-          as="p"
-          className="reveal"
-          data-shown={shown}
-          style={{
-            ...stagger(1),
-            marginTop: "var(--space-8)",
-            paddingLeft: "clamp(1.25rem, 3vw, 2rem)",
-            fontFamily: "var(--font-mono)",
-            letterSpacing: "var(--tracking-wide)",
-          }}
-        >
-          Editor · Analysis · World Data · Story Graph · Adaptive · Renderer · Glass · Shell
-        </Text>
-      </div>
     </section>
   );
 }

@@ -265,7 +265,7 @@ const TECH = [
   ["Claude CLI", "AI integration"],
 ];
 
-export function TechBand() {
+export function TechStrip() {
   const { ref, shown } = useReveal(0.2);
   return (
     <section className="band" ref={ref} style={{ paddingBlock: "clamp(3rem, 6vw, 4.5rem)" }}>

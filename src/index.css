@@ -408,6 +408,222 @@ html {
 }
 
 /* ═════════════════════════════════════════════════════════════════════════
+   THE ANALYSIS WIDGET CARD
+
+   Ported from glass-editor's styles.css (.widget-card and friends) rather than
+   approximated: radius 32, padding 20, min-height 150, corner labels at
+   10px/600/0.12em, hero figure at 3rem/800/-0.04em. The card is a SHAPE with
+   those proportions, not a box that shrink-wraps its contents — which is what
+   the earlier recreation got wrong.
+
+   Solid-filled and white-inked in BOTH schemes, because that is how the app
+   draws it. Re-theming these for the website would put them in disagreement
+   with the screenshot they sit under.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.wcard {
+  position: relative;
+  border-radius: 32px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 190px;
+  overflow: hidden;
+  color: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06);
+}
+
+.wcard__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--card-bg);
+  border-radius: inherit;
+}
+
+/* The masked hairline ring — the same technique the app uses, at the same
+   0.5px source weight. A plain `border` would sit outside the fill and read
+   heavier at the corners. */
+.wcard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 0.5px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 40%,
+    rgba(255, 255, 255, 0) 75%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wcard__corners {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  position: relative;
+  z-index: 2;
+}
+.wcard__corners--foot {
+  margin-top: 12px;
+  align-items: flex-end;
+}
+
+.wcard__label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.75);
+}
+.wcard__label--right { text-align: right; }
+.wcard__label--dim {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.wcard__hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+  padding: 10px 0;
+  min-width: 0;
+}
+
+.wcard__figure {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+}
+/* Blurred radial glow behind the figure — this is what keeps a solid card from
+   reading as flat card stock. */
+.wcard__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 55px;
+  border-radius: 50%;
+  background: var(--card-accent);
+  filter: blur(28px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.wcard__num {
+  position: relative;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.wcard__unit {
+  position: relative;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-left: 4px;
+}
+.wcard__word {
+  position: relative;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--card-accent);
+  text-shadow: 0 0 20px currentColor;
+}
+
+/* three-up ring gauges */
+.wgauge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.wgauge svg { width: 48px; height: 48px; }
+.wgauge__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.85);
+}
+.wgauge__sub {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* labelled proportion bar */
+.wbar {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.wbar__head { display: flex; justify-content: space-between; gap: var(--space-2); }
+.wbar__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.wbar__pct {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--card-accent);
+}
+.wbar__sub {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+.wbar__track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-top: 2px;
+}
+.wbar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--card-accent);
+}
+
+/* a chip inside a widget (Chekhov items) */
+.wchip {
+  font-size: 10px;
+  font-style: italic;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════
    ORB
    ═════════════════════════════════════════════════════════════════════════ */
 
@@ -459,7 +675,7 @@ html {
 /* The wordmark ships white-filled, so it needs inverting on a light page. */
 .wordmark {
   display: block;
-  height: 15px;
+  height: 11px;
   width: auto;
   filter: invert(1);
 }

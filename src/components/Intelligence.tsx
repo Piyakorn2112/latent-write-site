@@ -3,6 +3,7 @@ import { useReveal, stagger } from "../lib/useReveal";
 import { E, Certain, Likely, Unsure, Beat, Scene, MARK_LEGEND } from "./Marks";
 import { BAND_CERTAIN, BAND_LIKELY } from "../lib/confidence-bands";
 import { Shot } from "./Shot";
+import { AppWidget, WidgetFigure, WidgetGauge, WidgetBar } from "./AppWidget";
 
 /* ─────────────────────────────────────────────────────────────────────────
    Story intelligence — the product's core, shown by doing it.
@@ -255,26 +256,35 @@ export function IntelligenceBand() {
 }
 
 /* ═════════════════════════════════════════════════════════════════════════
-   The analysis panel — the real widgets, with the app's real readouts.
+   The analysis panel — the app's real widget cards, ported.
 
-   Every figure below is read off the shipping build (see the capture in this
-   section): the widget names, the badge wording, the thresholds, the copy the
-   app writes under each reading. Nothing here is a plausible-looking number
-   invented to fill a card, which is what this section used to be.
+   Every figure below is read off the capture in this section: the widget
+   names, the readings, the thresholds, the copy the app writes under each one.
+   The cards themselves are the app's `.widget-card` geometry rather than a
+   generic tile, so the row under the screenshot is the same object as the
+   column inside it.
    ═════════════════════════════════════════════════════════════════════════ */
 
-/** The captured chapter reads CALM and flat — which is the reading the app
- *  gives it, and the reason its writer-notes card is showing a warning. Faking a
- *  dramatic arc here would contradict the screenshot directly above it. */
+/** The captured chapter reads flat, which is exactly why its writer-notes card
+ *  is showing a warning. Faking an arc here would contradict the screenshot. */
 const TENSION = [0.34, 0.31, 0.36, 0.33, 0.3, 0.35, 0.32, 0.36, 0.31, 0.34, 0.33, 0.32];
 
-const CHEKHOV = ["familiar sequence", "transit cables", "she brought", "someone taking", "with anything", "working surface"];
+const CHEKHOV = ["familiar sequence", "transit cables", "she brought", "working surface"];
+
+/** Card fills, in the app's own dark-tile palette. Each card carries its own
+ *  accent; the ink is white on all of them. */
+const CARD = {
+  notes: { bg: "#171a21", accent: "#f0a04a" },
+  tension: { bg: "#141a24", accent: "#4f9bea" },
+  continuity: { bg: "#1a1622", accent: "#a878ea" },
+  prose: { bg: "#121a1c", accent: "#2fc7b6" },
+};
 
 export function PanelBand() {
   const { ref, shown } = useReveal();
-  const W = 240;
-  const H = 56;
-  const pad = 4;
+  const W = 200;
+  const H = 44;
+  const pad = 3;
   const x = (i: number) => pad + (i / (TENSION.length - 1)) * (W - pad * 2);
   const y = (v: number) => H - pad - v * (H - pad * 2);
   const line = TENSION.map((v, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
@@ -306,169 +316,126 @@ export function PanelBand() {
           style={{ ...stagger(2), marginTop: "clamp(2.5rem, 5vw, 4rem)" }}
         />
 
-        <div className="grid grid--4" style={{ marginTop: "clamp(1.5rem, 3vw, 2rem)" }}>
-          {/* ── Writer notes ── */}
-          <Surface material="none" border radius="lg" padding={5} className="reveal" data-shown={shown} style={stagger(3, 80)}>
-            <div className="widget__head">
-              <Text role="label" tone="muted" as="h3">Writer notes</Text>
-              <Text role="caption" tone="faint" as="span">1 warning · 1 note</Text>
-            </div>
-            <div className="note note--warn">
-              <Text role="caption" tone="muted" as="p">
-                Tension stays flat throughout (range: 0%). Consider adding a
-                sharper peak or a moment of release to create contrast.
-              </Text>
-              <Text role="mono" tone="faint" as="div" style={{ fontSize: "var(--text-2xs)", marginTop: "var(--space-2)" }}>
-                LOW_TENSION_CONTRAST
-              </Text>
-            </div>
-            <div className="note" style={{ marginTop: "var(--space-3)" }}>
-              <Text role="caption" tone="muted" as="p">
-                No clear tension peak detected. If this is meant to be a
-                significant chapter, consider adding a moment where the prose or
-                dialogue breaks from its established pattern.
-              </Text>
-              <Text role="mono" tone="faint" as="div" style={{ fontSize: "var(--text-2xs)", marginTop: "var(--space-2)" }}>
-                NO_CLEAR_CLIMAX
-              </Text>
-            </div>
-          </Surface>
+        <div className="wgrid" style={{ marginTop: "clamp(1.25rem, 2.5vw, 1.75rem)" }}>
+          <AppWidget
+            label="Writer notes"
+            reading="1 warning"
+            footL="LOW_TENSION_CONTRAST"
+            footR="2 to review"
+            bg={CARD.notes.bg}
+            accent={CARD.notes.accent}
+            className="reveal"
+            data-shown={shown}
+            style={stagger(3, 80)}
+          >
+            <WidgetFigure value="2" unit="ITEMS" />
+          </AppWidget>
 
-          {/* ── Tension arc ── */}
-          <Surface material="none" border radius="lg" padding={5} className="reveal" data-shown={shown} style={stagger(4, 80)}>
-            <div className="widget__head">
-              <Text role="label" tone="muted" as="h3">Tension arc</Text>
-              <Text role="caption" tone="faint" as="span">calm</Text>
-            </div>
-            <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block" }} aria-hidden>
-              <path d={line} fill="none" stroke="var(--fg)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" opacity="0.75" />
-            </svg>
-            <div className="widget__row" style={{ marginTop: "var(--space-4)" }}>
-              <Badge tone="neutral">flat</Badge>
-              <Text role="caption" tone="faint" as="span">Cliffhanger · soft</Text>
-            </div>
-            <Text role="caption" tone="faint" as="p" style={{ marginTop: "var(--space-3)" }}>
-              Calm landing — fine for a denouement chapter, lukewarm for mid-arc.
-            </Text>
-          </Surface>
+          <AppWidget
+            label="Tension arc"
+            reading="calm"
+            footL="Cliffhanger · soft"
+            footR="12 scenes"
+            bg={CARD.tension.bg}
+            accent={CARD.tension.accent}
+            className="reveal"
+            data-shown={shown}
+            style={stagger(4, 80)}
+          >
+            <span style={{ position: "relative", width: "100%" }}>
+              <span className="wcard__glow" aria-hidden />
+              <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", height: "auto", display: "block", position: "relative" }} aria-hidden>
+                <path
+                  d={line}
+                  fill="none"
+                  stroke="var(--card-accent)"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span className="wcard__word" style={{ fontSize: "0.8rem", display: "block", textAlign: "center", marginTop: 6 }}>
+                flat
+              </span>
+            </span>
+          </AppWidget>
 
-          {/* ── Continuity ── */}
-          <Surface material="none" border radius="lg" padding={5} className="reveal" data-shown={shown} style={stagger(5, 80)}>
-            <div className="widget__head">
-              <Text role="label" tone="muted" as="h3">Continuity</Text>
-              <Text role="caption" tone="faint" as="span">6 Chekhov</Text>
-            </div>
-            <div className="handoff">
-              <span className="handoff__side">
-                <Text role="caption" tone="faint" as="div">Prev ends</Text>
-                <Text role="caption" as="div">morning</Text>
-              </span>
-              <span className="handoff__arrow" aria-hidden>→</span>
-              <span className="handoff__side handoff__side--to">
-                <Text role="caption" tone="faint" as="div">Opens</Text>
-                <Text role="caption" as="div">afternoon</Text>
-              </span>
-            </div>
-            <Text role="caption" tone="faint" as="p" style={{ marginTop: "var(--space-3)" }}>
-              Time of day changes from the previous chapter — anchor the reader.
-            </Text>
-            <Text role="caption" tone="faint" as="div" style={{ marginTop: "var(--space-4)", marginBottom: "var(--space-2)" }}>
-              Introduced, never recurs
-            </Text>
-            <div className="chips">
+          <AppWidget
+            label="Continuity"
+            reading="Chekhov"
+            footL="Introduced, never recurs"
+            footR="6 found"
+            bg={CARD.continuity.bg}
+            accent={CARD.continuity.accent}
+            className="reveal"
+            data-shown={shown}
+            style={stagger(5, 80)}
+          >
+            <span style={{ display: "flex", flexWrap: "wrap", gap: 6, justifyContent: "center" }}>
               {CHEKHOV.map((c) => (
-                <span key={c} className="chip">{c}</span>
+                <span key={c} className="wchip">{c}</span>
               ))}
-            </div>
-          </Surface>
+            </span>
+          </AppWidget>
 
-          {/* ── Prose profile ── */}
-          <Surface material="none" border radius="lg" padding={5} className="reveal" data-shown={shown} style={stagger(6, 80)}>
-            <div className="widget__head">
-              <Text role="label" tone="muted" as="h3">Prose profile</Text>
-              <Text role="caption" tone="faint" as="span">profile</Text>
-            </div>
-            <dl className="readouts">
-              {[
-                ["Third person", "100%"],
-                ["Past tense", "100%"],
-                ["Reading grade", "6.2 easy"],
-                ["Rhythm", "91 varied"],
-                ["Show / tell", "20 telling"],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt><Text role="caption" tone="muted" as="span">{k}</Text></dt>
-                  <dd><Text role="caption" as="span" style={{ fontFamily: "var(--font-mono)" }}>{v}</Text></dd>
-                </div>
-              ))}
-            </dl>
-            <Text role="caption" tone="faint" as="p" style={{ marginTop: "var(--space-4)" }}>
-              High filter-word density — consider rendering moments through
-              senses instead.
-            </Text>
-          </Surface>
+          <AppWidget
+            label="Prose profile"
+            reading="telling"
+            footL="High filter-word density"
+            footR="grade 6.2"
+            bg={CARD.prose.bg}
+            accent={CARD.prose.accent}
+            className="reveal"
+            data-shown={shown}
+            style={stagger(6, 80)}
+          >
+            <span style={{ display: "flex", gap: 14, width: "100%", justifyContent: "space-around" }}>
+              {/* The ring's arc and its printed figure are different scales for
+                  reading grade: 6.2 out of a 10-point scale, printed as 6.2. */}
+              <WidgetGauge value={62} display="6.2" label="grade" sub="READING" />
+              <WidgetGauge value={91} label="varied" sub="RHYTHM" />
+              <WidgetGauge value={20} label="telling" sub="SHOW/TELL" />
+            </span>
+          </AppWidget>
+
+          <AppWidget
+            label="Point of view"
+            reading="locked"
+            footL="No drift across the chapter"
+            bg={CARD.prose.bg}
+            accent={CARD.prose.accent}
+            className="reveal wgrid__wide"
+            data-shown={shown}
+            style={stagger(7, 80)}
+          >
+            <span style={{ display: "flex", gap: 20, width: "100%" }}>
+              <WidgetBar label="Third person" sub="perspective" pct={100} />
+              <WidgetBar label="Past tense" sub="tense" pct={100} />
+            </span>
+          </AppWidget>
         </div>
       </div>
 
       <style>{`
-        .widget__head {
-          display: flex;
-          align-items: baseline;
-          justify-content: space-between;
-          gap: var(--space-3);
-          margin-bottom: var(--space-4);
+        /* The cards keep the app's own proportions rather than being stretched
+           to fill a row: a fixed minimum column width, so they stay tiles.
+           NB: no backticks anywhere in this block — it is a template literal,
+           and one stray backtick closes it and turns the whole file into a
+           parse error with no useful message. */
+        .wgrid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+          gap: clamp(0.75rem, 1.5vw, 1rem);
         }
-        .widget__row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: var(--space-3);
+        /* The point-of-view card spans the WHOLE row, whatever the auto-fit
+           column count resolves to. Spanning only two columns left it on a
+           second row beside two empty cells, which reads as a layout that ran
+           out rather than one that was composed. It also drops the tile minimum
+           height, because a full-width card holding two bars does not need it. */
+        .wgrid__wide {
+          grid-column: 1 / -1;
+          min-height: 0;
         }
-        .note {
-          border-left: 2px solid var(--accent);
-          padding-left: var(--space-3);
-        }
-        /* A warning is a different KIND of note, not a louder one — it gets the
-           warning hue on its rule and nothing else changes. */
-        .note--warn { border-left-color: var(--warning); }
-
-        .handoff {
-          display: flex;
-          align-items: center;
-          gap: var(--space-2);
-        }
-        .handoff__side {
-          flex: 1;
-          min-width: 0;
-          border: 1px solid var(--border);
-          border-radius: var(--radius-sm);
-          padding: var(--space-2) var(--space-3);
-        }
-        .handoff__side--to {
-          border-color: color-mix(in srgb, var(--ios-orange) 45%, transparent);
-        }
-        .handoff__arrow { color: var(--faint); flex-shrink: 0; }
-
-        .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-        .chip {
-          font-size: var(--text-2xs);
-          font-style: italic;
-          padding: 2px 8px;
-          border-radius: var(--radius-pill);
-          color: var(--ios-purple);
-          background: color-mix(in srgb, var(--ios-purple) 10%, transparent);
-        }
-
-        .readouts { display: flex; flex-direction: column; gap: var(--space-2); }
-        .readouts > div {
-          display: flex;
-          align-items: baseline;
-          justify-content: space-between;
-          gap: var(--space-3);
-          padding-bottom: var(--space-2);
-          border-bottom: 1px solid var(--border);
-        }
-        .readouts > div:last-child { border-bottom: 0; padding-bottom: 0; }
       `}</style>
     </section>
   );

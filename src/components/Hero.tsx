@@ -1,6 +1,5 @@
 import { Button, HeroScrollIndicator, Text } from "@stephantechlab/ui";
 import { Download, BookOpen } from "lucide-react";
-import { Orb } from "./Orb";
 import { GITHUB } from "./Chrome";
 import { Shot } from "./Shot";
 import { E } from "./Marks";
@@ -14,11 +13,9 @@ import { E } from "./Marks";
    and the entity washes on "two hundred characters" and "chapter eighty-nine"
    are the feature, live, in the sentence that claims it.
 
-   The orb is the page's graphic and is sized like one. It carries the whole
-   engine — the travelling pulse, the rubber under centrifugal load, and the
-   lens — so it only pays off above roughly 100px; below that the refraction
-   and the size disagreement between the six shapes are both invisible and it
-   reads as a coloured dot.
+   The mark is NOT repeated here — it already sits in the nav bar, which is
+   visible from the first frame. The hero's job is one claim, one line of proof
+   and one button, with the product beside it.
 
    The headline is set in the PROSE register (Georgia) rather than the chrome
    one, because it is manuscript text. That is what makes the type read as a
@@ -31,17 +28,10 @@ export function Hero() {
     <header className="hero">
       <div className="wrap hero-grid" style={{ width: "100%" }}>
         <div className="hero-copy">
-          <div className="hero-mark">
-            {/* Sized through `size`, not a class: the component sets width
-                inline, so a CSS rule on a className would lose to it. */}
-            <Orb
-              energy={0.62}
-              liveOnHover
-              label="Story intelligence, running"
-              size="clamp(56px, 5.2vw, 76px)"
-            />
-          </div>
-
+          {/* No mark here. The orb is already in the nav bar, two hundred
+              pixels above and permanently on screen; repeating it at the top of
+              the copy column made the first screen open with the same object
+              twice and pushed the headline down for nothing. */}
           <h1 className="hero-title">
             Most editors hold the paragraph you’re in.
             <span className="hero-title__rest">
@@ -57,12 +47,11 @@ export function Hero() {
             </span>
           </h1>
 
-          {/* The proof, not a restatement of the headline. Everything here is
-              a measured number or a shipped fact — see #evidence. */}
+          {/* One line of proof rather than three. Everything in it is a
+              measured number or a shipped fact; the detail is at #evidence, and
+              a hero that tries to carry the detail stops being a hero. */}
           <Text role="callout" tone="muted" className="hero-proof">
-            One full-length novel drafted, reviewed and assembled through this
-            pipeline. Eight subsystems reading along as you type. Nothing sent
-            to a server, ever.
+            A full-length novel was drafted, reviewed and assembled through it.
           </Text>
 
           <div className="hero-cta">
@@ -108,9 +97,6 @@ export function Hero() {
 
         .hero-copy { max-width: 40rem; }
 
-        /* The mark sits WITH the headline rather than above it as a poster.
-           The size itself is on the component, because Orb sets width inline. */
-        .hero-mark { margin-bottom: clamp(var(--space-4), 2vw, var(--space-6)); }
 
         .hero-shot {
           margin-top: clamp(var(--space-8), 5vw, var(--space-16));

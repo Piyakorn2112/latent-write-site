@@ -2,6 +2,7 @@ import { Button, Text } from "@stephantechlab/ui";
 import { Download, BookOpen } from "lucide-react";
 import { GITHUB } from "./Chrome";
 import { useReveal, stagger } from "../lib/useReveal";
+import { TechStrip } from "./Evidence";
 
 /* ─────────────────────────────────────────────────────────────────────────
    The close, then the edges.
@@ -92,6 +93,23 @@ export function CloseBand() {
           display: block;
           width: clamp(96px, 11vw, 132px);
           height: auto;
+          /* A very soft, mostly-downward shadow — the icon should sit ON the
+             page, not float above it. drop-shadow rather than box-shadow so it
+             follows the artwork's own silhouette instead of squaring off around
+             a transparent PNG. The blur radius here is a sigma, so it is about
+             half what the equivalent box-shadow number would be. */
+          filter:
+            drop-shadow(0 1px 1px rgba(10, 10, 15, 0.05))
+            drop-shadow(0 8px 18px rgba(10, 10, 15, 0.10));
+        }
+        @media (prefers-color-scheme: dark) {
+          /* On the dark ground the same alpha disappears; lift it and keep the
+             throw short so it reads as contact rather than as a glow. */
+          .close__icon {
+            filter:
+              drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4))
+              drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
+          }
         }
         .close__cta {
           display: flex;
@@ -136,6 +154,11 @@ export function EdgesBand() {
           ))}
         </ul>
       </div>
+
+      {/* The credits ride along with the caveats instead of taking a band of
+          their own. Both are small print, and small print belongs together at
+          the bottom rather than interrupting the argument twice. */}
+      <TechStrip />
 
       <style>{`
         .edges {
