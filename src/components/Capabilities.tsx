@@ -1,4 +1,4 @@
-import { Surface, Text, Badge, Divider, Button } from "@stephantechlab/ui";
+import { Text, Badge, Divider, Button } from "@stephantechlab/ui";
 import {
   Eye,
   Gauge as GaugeIcon,
@@ -10,6 +10,7 @@ import {
   FileText,
   BookOpen,
   Zap,
+  KeyRound,
 } from "lucide-react";
 import { useReveal, stagger } from "../lib/useReveal";
 import { Orb } from "./Orb";
@@ -276,6 +277,15 @@ const RENDERER_ITEMS = [
     title: "File-change events",
     body: "When Claude writes or modifies a file, the workspace refreshes automatically. File-tree updates are narrow and project-scoped.",
   },
+  {
+    icon: KeyRound,
+    title: "Your key, your account",
+    /* This was never stated anywhere on the page, and it is a real
+       differentiator: nothing is metered or proxied through us, which is what
+       makes the local-first claim hold even for the one part of the product
+       that talks to a model. */
+    body: "Renderer runs on the Claude CLI you install and the API key you supply. Nothing is proxied or metered through us, and the editor works without it.",
+  },
 ];
 
 const FILES = [
@@ -364,19 +374,22 @@ export function RendererBand() {
 
           {/* what it gives you */}
           <div className="rnd__items">
+            {/* ── a hairline list, not boxed cards ──
+                This file already rejected the boxed form for its own six
+                capability rows, in as many words: six boxed metric cards down a
+                page reads as six identical adverts. Four boxed cards three
+                sections later is the same shape re-imported, and it was the
+                page's one duplicate skeleton. Same rows, same amber, on rules
+                instead of in boxes. */}
             {RENDERER_ITEMS.map((item, i) => (
-              <Surface
+              <div
                 key={item.title}
-                material="none"
-                border
-                radius="md"
-                padding={4}
-                className="reveal"
+                className="reveal rnd__item"
                 data-shown={shown}
                 style={stagger(i + 3, 70)}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", marginBottom: "var(--space-2)" }}>
-                  <item.icon size={14} style={{ color: "var(--renderer)" }} />
+                <div className="rnd__itemHead">
+                  <item.icon size={14} />
                   <Text role="caption" as="h3" style={{ fontWeight: 600 }}>
                     {item.title}
                   </Text>
@@ -384,7 +397,7 @@ export function RendererBand() {
                 <Text role="caption" tone="muted" as="p" style={{ fontFamily: "var(--font-prose)", lineHeight: "var(--leading-relaxed)" }}>
                   {item.body}
                 </Text>
-              </Surface>
+              </div>
             ))}
             <Button asChild variant="secondary" size="sm" className="reveal" data-shown={shown} style={stagger(7, 70)}>
               <a href="https://rendererframework.com" target="_blank" rel="noopener noreferrer">
@@ -468,7 +481,21 @@ export function RendererBand() {
           border: 1px solid color-mix(in srgb, var(--renderer) 30%, transparent);
         }
 
-        .rnd__items { display: flex; flex-direction: column; gap: var(--space-3); align-items: stretch; }
+        .rnd__items { display: flex; flex-direction: column; align-items: stretch; }
+        .rnd__item { padding-block: var(--space-4); }
+        .rnd__item + .rnd__item { border-top: 1px solid var(--border); }
+        /* Amber on the glyph only. The frame, type roles and radii stay byte
+           identical to every other window and card on the page: the ONLY thing
+           carrying "this is a guest product" is the accent hue, which is the
+           right and sufficient signal. Changing the bones as well would make
+           Renderer a second design system rather than a guest inside this one. */
+        .rnd__itemHead {
+          display: flex;
+          align-items: center;
+          gap: var(--space-2);
+          margin-bottom: var(--space-2);
+          color: var(--renderer);
+        }
       `}</style>
     </section>
   );

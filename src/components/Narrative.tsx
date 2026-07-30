@@ -149,6 +149,8 @@ const BLOCKS = [
   {
     icon: Workflow,
     label: "The pipeline",
+    /* Renderer's own amber, per the rule stated in RendererBand. */
+    guest: true,
     title: "Renderer, sitting next to the page.",
     body: "The full Renderer framework lives inside the workspace. Claude sessions, slash commands, the project file tree. Draft, review, assemble, without leaving the editor or losing context.",
   },
@@ -160,96 +162,134 @@ export function ShapeBand() {
     <section className="band" ref={ref}>
       <div className="wrap">
         <div className="reveal" data-shown={shown} style={{ maxWidth: "38ch" }}>
-          <Text role="heading" as="h2" style={{ marginTop: "var(--space-3)" }}>
+          <Text role="heading" as="h2">
             A writing surface, an analyst and a production pipeline.{" "}
             <span style={{ color: "var(--muted)" }}>One window.</span>
           </Text>
         </div>
 
-        <div className="grid grid--3" style={{ marginTop: "clamp(2.5rem, 5vw, 4rem)" }}>
-          {BLOCKS.map((b, i) => (
-            <Surface
-              key={b.label}
-              material="none"
-              border
-              radius="lg"
-              padding={6}
-              className="reveal"
-              data-shown={shown}
-              style={stagger(i, 90)}
-            >
-              <div className="block__head">
-                <b.icon size={16} />
-                <Text role="caption" tone="muted" as="span" style={{ fontWeight: 500 }}>
-                  {b.label}
-                </Text>
-              </div>
-              <Text role="subheading" as="h3" style={{ marginBottom: "var(--space-3)" }}>
-                {b.title}
-              </Text>
-              <p
-                style={{
-                  fontFamily: "var(--font-prose)",
-                  fontSize: "var(--text-sm)",
-                  lineHeight: "var(--leading-relaxed)",
-                  color: "var(--muted)",
-                }}
-              >
-                {b.body}
-              </p>
-            </Surface>
-          ))}
-        </div>
+        {/* ── ONE window, three panes ──────────────────────────────────────
+            This was three separate bordered cards in a grid, and the layout
+            was arguing with the copy: the heading ends on "One window" and
+            the thesis says the eight subsystems "share one state root", while
+            the page drew three floating boxes. Three equal cards is also the
+            house's own flagged anti-pattern.
 
-        {/* The thesis, as the CONCLUSION of the three blocks rather than a band
-            of its own. One sentence and a list does not fill a screen, and a
-            near-empty band between two full ones reads as a pause with nothing
-            in it. */}
-        <div
-          id="thesis"
-          className="reveal shape-thesis"
+            One surface, divided by hairlines, with the thesis as a footer
+            strip inside the same frame. An earlier proposal ran an SVG path
+            between the three cards to connect them; that was rejected because
+            a path between disjoint elements needs their live DOM positions and
+            has to be kept correct across three breakpoints, which is real
+            ongoing fragility for a decorative connector. Dividers cost nothing
+            and cannot drift. */}
+        <Surface
+          material="none"
+          border
+          radius="lg"
+          padding={0}
+          className="reveal shapewin"
           data-shown={shown}
-          style={stagger(3, 90)}
+          style={stagger(1, 90)}
         >
-          <p className="shape-thesis__line">
-            Eight subsystems share one state root, and everything they read and
-            write is just files in your directory. Nothing about your novel
-            lives somewhere you can’t open.
-          </p>
-          <p className="shape-thesis__list">
-            Editor · Analysis · World Data · Story Graph · Adaptive · Renderer ·
-            Glass · Shell
-          </p>
-        </div>
+          <div className="shapewin__panes">
+            {BLOCKS.map((b) => (
+              <div
+                key={b.label}
+                className={`shapewin__pane${b.guest ? " shapewin__pane--guest" : ""}`}
+              >
+                <div className="block__head">
+                  <b.icon size={16} />
+                  <Text role="caption" tone="muted" as="span" style={{ fontWeight: 500 }}>
+                    {b.label}
+                  </Text>
+                </div>
+                <Text role="subheading" as="h3" style={{ marginBottom: "var(--space-3)" }}>
+                  {b.title}
+                </Text>
+                <p className="shapewin__body">{b.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div id="thesis" className="shapewin__foot">
+            <p className="shapewin__thesis">
+              Eight subsystems share one state root, and everything they read and
+              write is just files in your directory. Nothing about your novel
+              lives somewhere you can’t open.
+            </p>
+            <p className="shapewin__list">
+              Editor · Analysis · World Data · Story Graph · Adaptive · Renderer ·
+              Glass · Shell
+            </p>
+          </div>
+        </Surface>
       </div>
 
       <style>{`
-        .shape-thesis {
-          margin-top: clamp(2.5rem, 5vw, 4rem);
-          padding-left: clamp(1.25rem, 3vw, 2rem);
-          border-left: 2px solid var(--accent);
-          max-width: 62ch;
-        }
-        .shape-thesis__line {
+        .shapewin { margin-top: clamp(2.5rem, 5vw, 4rem); overflow: hidden; }
+
+        .shapewin__panes { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .shapewin__pane { padding: clamp(var(--space-5), 2.5vw, var(--space-8)); }
+        /* Hairlines BETWEEN panes only, so the window reads as one object
+           subdivided rather than three objects placed next to each other. */
+        .shapewin__pane + .shapewin__pane { border-left: 1px solid var(--border); }
+
+        /* The pipeline pane wears Renderer's amber, not the page accent.
+           Renderer is a separate product hosted inside the app and keeps its
+           own colour everywhere else on this page; giving all three panes the
+           same blue quietly contradicted that two sections before the rule is
+           stated. It is also the content-derived asymmetry that stops three
+           panes reading as three equal cards. */
+        .shapewin__pane--guest .block__head { color: var(--renderer); }
+
+        .shapewin__body {
           font-family: var(--font-prose);
-          font-size: clamp(1.05rem, 2vw, 1.35rem);
+          font-size: var(--text-sm);
+          line-height: var(--leading-relaxed);
+          color: var(--muted);
+        }
+
+        /* The thesis lives INSIDE the frame now. Its old standalone block had
+           a left accent rule doing the framing; the window's own edge does
+           that job, and two framing devices on one statement is one too many. */
+        .shapewin__foot {
+          border-top: 1px solid var(--border);
+          background: var(--bg-soft);
+          padding: clamp(var(--space-5), 2.5vw, var(--space-8));
+        }
+        .shapewin__thesis {
+          font-family: var(--font-prose);
+          font-size: clamp(1.05rem, 2vw, 1.3rem);
           line-height: 1.6;
           letter-spacing: -0.01em;
           color: var(--fg);
+          max-width: 62ch;
         }
-        .shape-thesis__list {
-          margin-top: var(--space-5);
+        .shapewin__list {
+          margin-top: var(--space-4);
           font-family: var(--font-mono);
           font-size: var(--text-2xs);
           letter-spacing: var(--tracking-wide);
           color: var(--label);
         }
+
         .block__head {
           display: flex;
           align-items: center;
           gap: var(--space-2);
           margin-bottom: var(--space-5);
           color: var(--accent);
+        }
+
+        /* The same 760px breakpoint CapabilitiesBand uses. Stacked, the divider
+           has to move from the left edge to the top or it would be drawing a
+           column rule down a single column. */
+        @media (max-width: 760px) {
+          .shapewin__panes { grid-template-columns: 1fr; }
+          .shapewin__pane + .shapewin__pane {
+            border-left: 0;
+            border-top: 1px solid var(--border);
+          }
         }
       `}</style>
     </section>
