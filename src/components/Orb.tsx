@@ -76,6 +76,16 @@ const IDLE_GAP_JIT = 9;
 const ACTIVE_HOLD_MIN = 1.5;
 const ACTIVE_HOLD_JIT = 1.4;
 
+/** Override for the occasional schedule, in seconds. The default cadence is
+ *  tuned for a mark sitting in page furniture; a readout that is DEMONSTRATING
+ *  a timing wants its own, faster rhythm. */
+export interface Cadence {
+  restMin: number;
+  restJit: number;
+  holdMin: number;
+  holdJit: number;
+}
+
 /** Outline samples per shape. 56 is smooth past 200px; the cost is the path
  *  string length, not the lens, which is table-driven. */
 const SAMPLES = 56;
@@ -127,9 +137,12 @@ export interface OrbProps {
   energy?: number;
   /** rise to full effort while hovered, for an orb that is also a control */
   liveOnHover?: boolean;
-  /** rest at `energy`, rising to full effort every so often. For a mark in page
-   *  furniture that should look alive without performing continuously. */
+  /** rest at the resting energy, rising to full effort every so often. For a
+   *  mark in page furniture that should look alive without performing
+   *  continuously. */
   occasional?: boolean;
+  /** override the occasional rhythm (seconds). Only read when occasional. */
+  cadence?: Cadence;
   /** The orb's rendered size — a number (px) or any CSS length, INCLUDING a
    *  clamp(). This is the only sizing channel: it lands as an inline style, so
    *  a width set on a className would silently lose to it. Size the orb here,
@@ -144,6 +157,7 @@ export function Orb({
   energy = 0.55,
   liveOnHover = false,
   occasional = false,
+  cadence,
   size = "100%",
   className,
   label,
@@ -225,8 +239,13 @@ export function Orb({
        world's seeded generator: two orbs on one page (the nav's and the
        footer's) sharing a seed would fire together, which reads as a
        synchronised animation rather than two independent objects. */
+    const restMin = cadence?.restMin ?? IDLE_GAP_MIN;
+    const restJit = cadence?.restJit ?? IDLE_GAP_JIT;
+    const holdMin = cadence?.holdMin ?? ACTIVE_HOLD_MIN;
+    const holdJit = cadence?.holdJit ?? ACTIVE_HOLD_JIT;
+
     let phase: "rest" | "active" = "rest";
-    let switchAt = IDLE_GAP_MIN * 0.35 + Math.random() * IDLE_GAP_JIT;
+    let switchAt = restMin * 0.35 + Math.random() * restJit;
 
     const frame = (now: number) => {
       // The first frame after a resume has no previous timestamp to difference
@@ -238,10 +257,10 @@ export function Orb({
       if (occasional && world.time >= switchAt) {
         if (phase === "rest") {
           phase = "active";
-          switchAt = world.time + ACTIVE_HOLD_MIN + Math.random() * ACTIVE_HOLD_JIT;
+          switchAt = world.time + holdMin + Math.random() * holdJit;
         } else {
           phase = "rest";
-          switchAt = world.time + IDLE_GAP_MIN + Math.random() * IDLE_GAP_JIT;
+          switchAt = world.time + restMin + Math.random() * restJit;
         }
       }
 

@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useReveal, stagger } from "../lib/useReveal";
+import { Orb } from "./Orb";
 
 /* ─────────────────────────────────────────────────────────────────────────
    Capabilities — six things the editor does while you keep writing.
@@ -39,6 +40,8 @@ const FEATURES = [
     body: "There is no quality setting to pick, because picking one is a decision you shouldn't have to make mid-sentence. While the keys are moving, a fast pass keeps the page responsive. Stay still for a beat and the same text re-runs at full depth, and the deeper answer quietly replaces the shallow one.",
     readout: "1.6 s to full depth",
     detail: "Fast pass on the keystroke · deep pass once you pause",
+    /* This row gets the live mark instead of a static figure — see below. */
+    live: true,
   },
   {
     icon: Users,
@@ -107,6 +110,24 @@ export function CapabilitiesBand() {
                 </div>
 
                 <div className="cap__readout">
+                  {/* ── the one capability that can SHOW itself ──
+                      Converge-on-idle is a timing, and the orb's energy is
+                      exactly that timing made visible: it rests low, springs to
+                      full, holds, and settles. Same component, same spring,
+                      same reduced-motion handling as the mark in the nav — only
+                      the cadence is overridden, to roughly the 1.6 s window the
+                      copy beside it is describing. No other capability on this
+                      list could wear this, because the mark IS this mechanism. */}
+                  {f.live && (
+                    <Orb
+                      size={38}
+                      energy={0.3}
+                      occasional
+                      cadence={{ restMin: 2.4, restJit: 1.6, holdMin: 1.6, holdJit: 0.8 }}
+                      label=""
+                      className="cap__orb"
+                    />
+                  )}
                   <Text role="mono" as="div" className="cap__value">
                     {f.readout}
                   </Text>
@@ -151,6 +172,7 @@ export function CapabilitiesBand() {
         /* The readout hangs on a hairline rather than sitting in a box — six
            boxed metric cards down a page reads as six identical adverts. */
         .cap__readout { border-left: 1px solid var(--border); padding-left: var(--space-5); }
+        .cap__orb { margin-bottom: var(--space-3); }
         .cap__value {
           font-size: var(--text-xl);
           letter-spacing: -0.02em;

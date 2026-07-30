@@ -22,8 +22,8 @@ import { CloseBand, EdgesBand } from "./components/Close";
      Renderer      the pipeline that lives inside
      Evidence      the figures
      Pricing       free, and Pro
-     Close         the orb, thinking
      Edges         what it doesn't do
+     Close         the real app icon, and the download
 
    The bands alternate ground (`band--soft`) rather than sitting on one flat
    field, which is what gives a long single-page site a pulse.
@@ -47,8 +47,12 @@ export default function App() {
         <RendererBand />
         <EvidenceBand />
         <PricingBand />
-        <CloseBand />
+        {/* Edges BEFORE Close. The page used to end on seven caveats after
+            the download button, so its last full-weight beat was small print
+            rather than the release the CTA is for. Air the limits, then let the
+            reader act. */}
         <EdgesBand />
+        <CloseBand />
       </main>
       <SiteFooter />
     </TooltipProvider>

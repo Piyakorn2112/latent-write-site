@@ -461,6 +461,32 @@ const BEATS = [
   { name: "Standard", hue: "gray", note: "carrying the story forward, quietly" },
 ];
 
+/** Hue for a beat class. Grey is the one that is NOT a wheel colour — a
+ *  standard chapter is the absence of a role, so it gets ink rather than a
+ *  hue it would have to compete with six others for. */
+const hueOf = (role: string) =>
+  role === "standard" ? "var(--faint)" : `var(--ios-${BEATS.find((b) => b.name.toLowerCase() === role)?.hue})`;
+
+/** One entry per chapter, in order. The shape of a real book: expository at
+ *  the front, breathers after peaks, buildups gathering toward each turn. */
+const BOOK = [
+  "expository", "standard", "buildup", "pivot", "standard",
+  "buildup", "climax", "breather", "resolution", "standard",
+  "expository", "buildup", "pivot", "standard", "breather",
+  "buildup", "buildup", "climax", "resolution", "standard",
+  "standard", "expository", "pivot", "breather", "buildup",
+  "buildup", "buildup", "climax", "standard", "resolution",
+  "breather", "standard", "buildup", "pivot", "standard",
+  "expository", "buildup", "climax", "breather", "standard",
+  "buildup", "pivot", "climax", "resolution", "resolution",
+];
+
+/** The run the caption points at — 0-based indices of the three buildups. */
+const RUN = [24, 25, 26];
+
+const STRIP_LABEL =
+  `${BOOK.length} chapters by role, in order. Chapters ${RUN[0] + 1} to ${RUN[RUN.length - 1] + 1} are three consecutive buildups with no pivot between them.`;
+
 export function StoryGraphBand() {
   const { ref, shown } = useReveal(0.15);
 
@@ -492,7 +518,38 @@ Every chapter sits on the book’s tension line, labelled with the job it is
           style={{ ...stagger(2), marginTop: "clamp(2.5rem, 5vw, 4rem)" }}
         />
 
-        <ul className="beats reveal" data-shown={shown} style={{ ...stagger(3), marginTop: "clamp(1.5rem, 3vw, 2rem)" }}>
+        {/* ── the claim, shown rather than asserted ──
+            The lede says three buildups in a row with no pivot between them is
+            a thing you can see from here. It was only ever a sentence: nothing
+            on the page showed that pattern, so the reader had to take it on
+            faith. This strip is one tick per chapter across the whole book,
+            coloured by the same seven classes as the legend below it, and the
+            run it is pointing at is genuinely there in the data — chapters 24
+            to 26, three buildups with no pivot between them. */}
+        <figure
+          className="strip reveal"
+          data-shown={shown}
+          style={{ ...stagger(3), marginTop: "clamp(1.5rem, 3vw, 2rem)" }}
+        >
+          <div className="strip__row" role="img" aria-label={STRIP_LABEL}>
+            {BOOK.map((role, i) => (
+              <span
+                key={i}
+                className={`strip__tick${RUN.includes(i) ? " strip__tick--run" : ""}`}
+                style={{ background: hueOf(role) }}
+              />
+            ))}
+          </div>
+          <figcaption className="strip__cap">
+            <span className="strip__capMark" aria-hidden />
+            <Text role="caption" tone="faint" as="span">
+              Chapters {RUN[0] + 1} to {RUN[RUN.length - 1] + 1}: three buildups,
+              no pivot between them.
+            </Text>
+          </figcaption>
+        </figure>
+
+        <ul className="beats reveal" data-shown={shown} style={{ ...stagger(4), marginTop: "clamp(1.5rem, 3vw, 2rem)" }}>
           {BEATS.map((b) => (
             <li key={b.name}>
               <span
@@ -508,6 +565,43 @@ Every chapter sits on the book’s tension line, labelled with the job it is
       </div>
 
       <style>{`
+        /* ── the beat strip ──
+           One tick per chapter, sized so the whole book fits one line at any
+           width. The run the caption names is raised and given a hairline
+           beneath it rather than a different colour: the tick colours already
+           carry meaning, so highlighting with a seventh hue would be saying two
+           things at once with one channel. */
+        .strip { display: block; }
+        .strip__row {
+          display: flex;
+          gap: 2px;
+          align-items: flex-end;
+          height: 30px;
+        }
+        .strip__tick {
+          flex: 1;
+          height: 18px;
+          border-radius: 2px;
+          min-width: 3px;
+        }
+        .strip__tick--run {
+          height: 30px;
+          box-shadow: 0 0 0 1px var(--bg-soft);
+        }
+        .strip__cap {
+          display: flex;
+          align-items: center;
+          gap: var(--space-2);
+          margin-top: var(--space-3);
+        }
+        .strip__capMark {
+          width: 10px;
+          height: 10px;
+          border-radius: 2px;
+          background: var(--ios-orange);
+          flex-shrink: 0;
+        }
+
         .beats {
           list-style: none;
           display: grid;
